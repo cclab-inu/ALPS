@@ -1,0 +1,8 @@
+name: projects/alps-demo/locations/asia-northeast3/functions/ingest-go
+runtime: go121
+entryPoint: Ingest
+serviceConfig:
+  environmentVariables:
+    RAW_BUCKET: alps-raw-prod
+    INGEST_TOPIC: ingest-events
+    ORDER_COLLECTION: orders

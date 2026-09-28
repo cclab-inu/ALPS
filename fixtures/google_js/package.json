@@ -1,0 +1,4 @@
+{ "name": "alps-fixture-google-js", "private": true,
+  "dependencies": { "@google-cloud/storage": "^7.0.0", "@google-cloud/pubsub": "^4.0.0",
+                    "@google-cloud/firestore": "^7.0.0", "@google-cloud/secret-manager": "^5.0.0",
+                    "@google-cloud/bigquery": "^7.0.0" } }

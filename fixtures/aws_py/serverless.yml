@@ -1,0 +1,16 @@
+service: alps-aws-py
+provider:
+  name: aws
+  runtime: python3.11
+  region: ap-northeast-2
+  environment:
+    ORDER_TABLE: prod-Orders
+    ARCHIVE_BUCKET: alps-archive-prod
+    ORDER_TOPIC_ARN: arn:aws:sns:ap-northeast-2:123456789012:order-events
+    ARCHIVE_QUEUE_URL: https://sqs.ap-northeast-2.amazonaws.com/123456789012/archive-queue
+    ORDER_STATE_MACHINE: arn:aws:states:ap-northeast-2:123456789012:stateMachine:order-flow
+functions:
+  createOrder: {handler: src/handler.create_order}
+  listOrders: {handler: src/handler.list_orders}
+  archive: {handler: src/handler.archive}
+  fanOut: {handler: src/handler.fan_out}

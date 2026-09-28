@@ -1,0 +1,2 @@
+{ "name": "alps-fixture-aws-js", "private": true,
+  "dependencies": { "aws-sdk": "^2.1692.0", "@aws-sdk/client-dynamodb": "^3.0.0", "@aws-sdk/client-s3": "^3.0.0", "@aws-sdk/lib-dynamodb": "^3.0.0" } }

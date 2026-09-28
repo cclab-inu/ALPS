@@ -1,0 +1,32 @@
+{
+  "fixture": "azure_js",
+  "note": "Environment variables the function code reads as a resource identifier at a permission-bearing call site, with the value the deployment artifacts should resolve them to. The reference for section 5.3.2.",
+  "variables": {
+    "UPLOAD_CONTAINER": {
+      "expected": "uploads",
+      "syntax": "literal",
+      "declared_in": "local.settings.json:Values"
+    },
+    "WORK_QUEUE": {
+      "expected": "work-items",
+      "syntax": "literal",
+      "declared_in": "local.settings.json:Values"
+    },
+    "COSMOS_DB": {
+      "expected": "orders-db",
+      "syntax": "literal",
+      "declared_in": "local.settings.json:Values"
+    },
+    "COSMOS_CONTAINER": {
+      "expected": "orders",
+      "syntax": "literal",
+      "declared_in": "local.settings.json:Values"
+    },
+    "SB_QUEUE": {
+      "expected": "order-events",
+      "syntax": "literal",
+      "declared_in": "local.settings.json:Values"
+    }
+  },
+  "negative_controls": []
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "undeclared_js",
+  "note": "Negative control for section 5.3.2: two of the three resource-naming variables are read by the code but declared in no artifact. A system that guesses would score 3/3 here; the correct behaviour is 1 resolved and 2 reported unresolved.",
+  "variables": {
+    "DECLARED_TABLE": {
+      "expected": "prod-Declared",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    }
+  },
+  "negative_controls": [
+    "UNDECLARED_TABLE",
+    "RUNTIME_ONLY_BUCKET"
+  ]
+}

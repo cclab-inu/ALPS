@@ -1,0 +1,20 @@
+# CodeQL databases and analysis scratch
+**/db/
+*.bqrs
+*.dbscheme
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Go
+vendor/
+
+# Pipeline output
+/out/
+/tmp/

@@ -1,0 +1,1019 @@
+{
+  "vendor": "gcp",
+  "permission_style": "service.resourceType.verb",
+  "resource_style": "relative_resource_name",
+  "modules": {
+    "javascript": {
+      "@google-cloud/storage": "storage",
+      "@google-cloud/pubsub": "pubsub",
+      "@google-cloud/firestore": "firestore",
+      "@google-cloud/datastore": "datastore",
+      "@google-cloud/bigquery": "bigquery",
+      "@google-cloud/secret-manager": "secretmanager",
+      "@google-cloud/tasks": "cloudtasks",
+      "@google-cloud/spanner": "spanner",
+      "@google-cloud/logging": "logging",
+      "@google-cloud/translate": "cloudtranslate",
+      "@google-cloud/vision": "vision",
+      "firebase-admin": "firestore"
+    },
+    "python": {
+      "google.cloud.storage": "storage",
+      "google.cloud.pubsub_v1": "pubsub",
+      "google.cloud.pubsub": "pubsub",
+      "google.cloud.firestore": "firestore",
+      "google.cloud.firestore_v1": "firestore",
+      "google.cloud.datastore": "datastore",
+      "google.cloud.bigquery": "bigquery",
+      "google.cloud.secretmanager": "secretmanager",
+      "google.cloud.tasks_v2": "cloudtasks",
+      "google.cloud.spanner": "spanner",
+      "google.cloud.logging": "logging",
+      "google.cloud.translate_v2": "cloudtranslate",
+      "google.cloud.vision": "vision"
+    },
+    "go": {
+      "cloud.google.com/go/storage": "storage",
+      "cloud.google.com/go/pubsub": "pubsub",
+      "cloud.google.com/go/firestore": "firestore",
+      "cloud.google.com/go/datastore": "datastore",
+      "cloud.google.com/go/bigquery": "bigquery",
+      "cloud.google.com/go/secretmanager": "secretmanager",
+      "cloud.google.com/go/cloudtasks": "cloudtasks",
+      "cloud.google.com/go/spanner": "spanner",
+      "cloud.google.com/go/logging": "logging",
+      "cloud.google.com/go/translate": "cloudtranslate",
+      "cloud.google.com/go/vision": "vision"
+    }
+  },
+  "services": {
+    "storage": {
+      "resource_template": "projects/_/buckets/{bucket}/objects/{object}",
+      "selectors": {
+        "bucket": {
+          "javascript": [
+            "bucket"
+          ],
+          "python": [
+            "bucket",
+            "get_bucket",
+            "lookup_bucket",
+            "create_bucket"
+          ],
+          "go": [
+            "Bucket"
+          ]
+        },
+        "object": {
+          "javascript": [
+            "file"
+          ],
+          "python": [
+            "blob",
+            "get_blob"
+          ],
+          "go": [
+            "Object"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "storage.objects.get",
+          "javascript": [
+            "download",
+            "createReadStream",
+            "getMetadata",
+            "exists",
+            "getSignedUrl"
+          ],
+          "python": [
+            "download_as_bytes",
+            "download_as_text",
+            "download_as_string",
+            "download_to_filename",
+            "download_to_file",
+            "generate_signed_url",
+            "reload"
+          ],
+          "go": [
+            "NewReader",
+            "Attrs",
+            "NewRangeReader"
+          ]
+        },
+        {
+          "permission": "storage.objects.create",
+          "javascript": [
+            "save",
+            "upload",
+            "createWriteStream",
+            "copy",
+            "move"
+          ],
+          "python": [
+            "upload_from_string",
+            "upload_from_file",
+            "upload_from_filename",
+            "copy_blob",
+            "rename_blob"
+          ],
+          "go": [
+            "NewWriter",
+            "CopierFrom"
+          ]
+        },
+        {
+          "permission": "storage.objects.delete",
+          "javascript": [
+            "delete",
+            "deleteFiles"
+          ],
+          "python": [
+            "delete_blob",
+            "delete_blobs"
+          ],
+          "go": [
+            "Delete"
+          ]
+        },
+        {
+          "permission": "storage.objects.list",
+          "javascript": [
+            "getFiles",
+            "getFilesStream"
+          ],
+          "python": [
+            "list_blobs"
+          ],
+          "go": [
+            "Objects"
+          ],
+          "args": {
+            "python": {
+              "bucket": 0
+            }
+          }
+        },
+        {
+          "permission": "storage.objects.update",
+          "javascript": [
+            "setMetadata",
+            "makePublic",
+            "makePrivate"
+          ],
+          "python": [
+            "patch",
+            "make_public",
+            "make_private"
+          ],
+          "go": [
+            "Update"
+          ]
+        },
+        {
+          "permission": "storage.buckets.get",
+          "javascript": [
+            "getBucketMetadata"
+          ],
+          "python": [
+            "get_bucket"
+          ],
+          "go": [
+            "BucketAttrs"
+          ],
+          "args": {
+            "python": {
+              "bucket": 0
+            }
+          }
+        },
+        {
+          "permission": "storage.buckets.list",
+          "javascript": [
+            "getBuckets"
+          ],
+          "python": [
+            "list_buckets"
+          ],
+          "go": [
+            "Buckets"
+          ]
+        },
+        {
+          "permission": "storage.buckets.create",
+          "javascript": [
+            "createBucket"
+          ],
+          "python": [
+            "create_bucket"
+          ],
+          "go": [
+            "Create"
+          ]
+        }
+      ],
+      "request_params": {
+        "bucket": [
+          "bucket",
+          "bucketName"
+        ],
+        "object": [
+          "object",
+          "name"
+        ]
+      }
+    },
+    "pubsub": {
+      "resource_template": "projects/{project}/topics/{topic}",
+      "selectors": {
+        "topic": {
+          "javascript": [
+            "topic",
+            "createTopic"
+          ],
+          "python": {
+            "topic_path": 1,
+            "create_topic": 0
+          },
+          "go": [
+            "Topic",
+            "CreateTopic"
+          ]
+        },
+        "subscription": {
+          "javascript": [
+            "subscription",
+            "createSubscription"
+          ],
+          "python": {
+            "subscription_path": 1
+          },
+          "go": [
+            "Subscription"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "pubsub.topics.publish",
+          "javascript": [
+            "publish",
+            "publishMessage",
+            "publishJSON"
+          ],
+          "python": [
+            "publish"
+          ],
+          "go": [
+            "Publish"
+          ],
+          "args": {
+            "python": {
+              "topic": 0
+            },
+            "go": {}
+          }
+        },
+        {
+          "permission": "pubsub.subscriptions.consume",
+          "javascript": [
+            "pull",
+            "on"
+          ],
+          "python": [
+            "pull",
+            "subscribe",
+            "streaming_pull"
+          ],
+          "go": [
+            "Receive",
+            "Pull"
+          ]
+        },
+        {
+          "permission": "pubsub.topics.create",
+          "javascript": [
+            "createTopic"
+          ],
+          "python": [
+            "create_topic"
+          ],
+          "go": [
+            "CreateTopic"
+          ]
+        },
+        {
+          "permission": "pubsub.topics.delete",
+          "javascript": [
+            "deleteTopic"
+          ],
+          "python": [
+            "delete_topic"
+          ],
+          "go": [
+            "Delete"
+          ]
+        },
+        {
+          "permission": "pubsub.topics.list",
+          "javascript": [
+            "getTopics"
+          ],
+          "python": [
+            "list_topics"
+          ],
+          "go": [
+            "Topics"
+          ]
+        },
+        {
+          "permission": "pubsub.subscriptions.create",
+          "javascript": [
+            "createSubscription"
+          ],
+          "python": [
+            "create_subscription"
+          ],
+          "go": [
+            "CreateSubscription"
+          ]
+        }
+      ],
+      "request_params": {
+        "topic": [
+          "topic",
+          "name"
+        ],
+        "subscription": [
+          "subscription"
+        ]
+      }
+    },
+    "firestore": {
+      "resource_template": "projects/{project}/databases/(default)/documents/{collection}/{document}",
+      "selectors": {
+        "collection": {
+          "javascript": [
+            "collection",
+            "collectionGroup"
+          ],
+          "python": [
+            "collection",
+            "collection_group"
+          ],
+          "go": [
+            "Collection",
+            "CollectionGroup"
+          ]
+        },
+        "document": {
+          "javascript": [
+            "doc"
+          ],
+          "python": [
+            "document"
+          ],
+          "go": [
+            "Doc"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "datastore.entities.get",
+          "javascript": [
+            "get"
+          ],
+          "python": [
+            "get",
+            "stream"
+          ],
+          "go": [
+            "Get",
+            "Documents"
+          ]
+        },
+        {
+          "permission": "datastore.entities.create",
+          "javascript": [
+            "add",
+            "create"
+          ],
+          "python": [
+            "add",
+            "create"
+          ],
+          "go": [
+            "Add",
+            "Create"
+          ]
+        },
+        {
+          "permission": "datastore.entities.update",
+          "javascript": [
+            "set",
+            "update"
+          ],
+          "python": [
+            "set",
+            "update"
+          ],
+          "go": [
+            "Set",
+            "Update"
+          ]
+        },
+        {
+          "permission": "datastore.entities.delete",
+          "javascript": [
+            "delete"
+          ],
+          "python": [
+            "delete"
+          ],
+          "go": [
+            "Delete"
+          ]
+        },
+        {
+          "permission": "datastore.entities.list",
+          "javascript": [
+            "listDocuments",
+            "where",
+            "orderBy"
+          ],
+          "python": [
+            "list_documents",
+            "where"
+          ],
+          "go": [
+            "DocumentRefs",
+            "Where"
+          ]
+        }
+      ]
+    },
+    "datastore": {
+      "resource_template": "projects/{project}",
+      "selectors": {
+        "kind": {
+          "javascript": [
+            "key",
+            "createQuery"
+          ],
+          "python": [
+            "key",
+            "query"
+          ],
+          "go": [
+            "NameKey",
+            "NewQuery"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "datastore.entities.get",
+          "javascript": [
+            "get"
+          ],
+          "python": [
+            "get",
+            "get_multi"
+          ],
+          "go": [
+            "Get",
+            "GetMulti"
+          ]
+        },
+        {
+          "permission": "datastore.entities.create",
+          "javascript": [
+            "insert",
+            "save"
+          ],
+          "python": [
+            "put",
+            "put_multi"
+          ],
+          "go": [
+            "Put",
+            "PutMulti"
+          ]
+        },
+        {
+          "permission": "datastore.entities.update",
+          "javascript": [
+            "update",
+            "upsert"
+          ],
+          "python": [
+            "put"
+          ],
+          "go": [
+            "Mutate"
+          ]
+        },
+        {
+          "permission": "datastore.entities.delete",
+          "javascript": [
+            "delete"
+          ],
+          "python": [
+            "delete",
+            "delete_multi"
+          ],
+          "go": [
+            "Delete",
+            "DeleteMulti"
+          ]
+        },
+        {
+          "permission": "datastore.entities.list",
+          "javascript": [
+            "runQuery"
+          ],
+          "python": [
+            "fetch"
+          ],
+          "go": [
+            "Run",
+            "GetAll"
+          ]
+        }
+      ]
+    },
+    "bigquery": {
+      "resource_template": "projects/{project}/datasets/{dataset}/tables/{table}",
+      "selectors": {
+        "dataset": {
+          "javascript": [
+            "dataset"
+          ],
+          "python": [
+            "dataset",
+            "get_dataset"
+          ],
+          "go": [
+            "Dataset"
+          ]
+        },
+        "table": {
+          "javascript": [
+            "table"
+          ],
+          "python": [
+            "table",
+            "get_table"
+          ],
+          "go": [
+            "Table"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "bigquery.jobs.create",
+          "javascript": [
+            "query",
+            "createQueryJob",
+            "createQueryStream"
+          ],
+          "python": [
+            "query"
+          ],
+          "go": [
+            "Query",
+            "Run"
+          ]
+        },
+        {
+          "permission": "bigquery.tables.getData",
+          "javascript": [
+            "getRows"
+          ],
+          "python": [
+            "list_rows"
+          ],
+          "go": [
+            "Read"
+          ]
+        },
+        {
+          "permission": "bigquery.tables.updateData",
+          "javascript": [
+            "insert"
+          ],
+          "python": [
+            "insert_rows",
+            "insert_rows_json",
+            "load_table_from_file"
+          ],
+          "go": [
+            "Put",
+            "Inserter"
+          ]
+        },
+        {
+          "permission": "bigquery.tables.create",
+          "javascript": [
+            "createTable"
+          ],
+          "python": [
+            "create_table"
+          ],
+          "go": [
+            "Create"
+          ]
+        },
+        {
+          "permission": "bigquery.tables.delete",
+          "javascript": [
+            "deleteTable"
+          ],
+          "python": [
+            "delete_table"
+          ],
+          "go": [
+            "Delete"
+          ]
+        },
+        {
+          "permission": "bigquery.tables.list",
+          "javascript": [
+            "getTables"
+          ],
+          "python": [
+            "list_tables"
+          ],
+          "go": [
+            "Tables"
+          ]
+        }
+      ],
+      "request_params": {
+        "dataset": [
+          "datasetId"
+        ],
+        "table": [
+          "tableId"
+        ]
+      }
+    },
+    "secretmanager": {
+      "resource_template": "projects/{project}/secrets/{secret}/versions/{version}",
+      "selectors": {
+        "secret": {
+          "javascript": [
+            "secretPath",
+            "secretVersionPath"
+          ],
+          "python": [
+            "secret_path",
+            "secret_version_path"
+          ],
+          "go": [
+            "SecretPath"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "secretmanager.versions.access",
+          "javascript": [
+            "accessSecretVersion"
+          ],
+          "python": [
+            "access_secret_version"
+          ],
+          "go": [
+            "AccessSecretVersion"
+          ]
+        },
+        {
+          "permission": "secretmanager.versions.add",
+          "javascript": [
+            "addSecretVersion"
+          ],
+          "python": [
+            "add_secret_version"
+          ],
+          "go": [
+            "AddSecretVersion"
+          ]
+        },
+        {
+          "permission": "secretmanager.secrets.get",
+          "javascript": [
+            "getSecret"
+          ],
+          "python": [
+            "get_secret"
+          ],
+          "go": [
+            "GetSecret"
+          ]
+        },
+        {
+          "permission": "secretmanager.secrets.create",
+          "javascript": [
+            "createSecret"
+          ],
+          "python": [
+            "create_secret"
+          ],
+          "go": [
+            "CreateSecret"
+          ]
+        },
+        {
+          "permission": "secretmanager.secrets.list",
+          "javascript": [
+            "listSecrets"
+          ],
+          "python": [
+            "list_secrets"
+          ],
+          "go": [
+            "ListSecrets"
+          ]
+        },
+        {
+          "permission": "secretmanager.secrets.delete",
+          "javascript": [
+            "deleteSecret"
+          ],
+          "python": [
+            "delete_secret"
+          ],
+          "go": [
+            "DeleteSecret"
+          ]
+        }
+      ],
+      "request_params": {
+        "secret": [
+          "name",
+          "parent"
+        ]
+      }
+    },
+    "cloudtasks": {
+      "resource_template": "projects/{project}/locations/{location}/queues/{queue}",
+      "selectors": {
+        "queue": {
+          "javascript": [
+            "queuePath"
+          ],
+          "python": {
+            "queue_path": 2
+          },
+          "go": [
+            "QueuePath"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "cloudtasks.tasks.create",
+          "javascript": [
+            "createTask"
+          ],
+          "python": [
+            "create_task"
+          ],
+          "go": [
+            "CreateTask"
+          ]
+        },
+        {
+          "permission": "cloudtasks.tasks.delete",
+          "javascript": [
+            "deleteTask"
+          ],
+          "python": [
+            "delete_task"
+          ],
+          "go": [
+            "DeleteTask"
+          ]
+        },
+        {
+          "permission": "cloudtasks.tasks.list",
+          "javascript": [
+            "listTasks"
+          ],
+          "python": [
+            "list_tasks"
+          ],
+          "go": [
+            "ListTasks"
+          ]
+        },
+        {
+          "permission": "cloudtasks.queues.get",
+          "javascript": [
+            "getQueue"
+          ],
+          "python": [
+            "get_queue"
+          ],
+          "go": [
+            "GetQueue"
+          ]
+        }
+      ],
+      "request_params": {
+        "queue": [
+          "parent",
+          "name"
+        ]
+      }
+    },
+    "spanner": {
+      "resource_template": "projects/{project}/instances/{instance}/databases/{database}",
+      "selectors": {
+        "instance": {
+          "javascript": [
+            "instance"
+          ],
+          "python": [
+            "instance"
+          ],
+          "go": [
+            "Instance"
+          ]
+        },
+        "database": {
+          "javascript": [
+            "database"
+          ],
+          "python": [
+            "database"
+          ],
+          "go": [
+            "Database"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "spanner.databases.read",
+          "javascript": [
+            "read",
+            "run"
+          ],
+          "python": [
+            "read",
+            "execute_sql"
+          ],
+          "go": [
+            "Read",
+            "Single"
+          ]
+        },
+        {
+          "permission": "spanner.databases.write",
+          "javascript": [
+            "insert",
+            "update",
+            "upsert",
+            "runTransaction"
+          ],
+          "python": [
+            "insert",
+            "update",
+            "batch"
+          ],
+          "go": [
+            "Apply",
+            "ReadWriteTransaction"
+          ]
+        },
+        {
+          "permission": "spanner.databases.select",
+          "javascript": [
+            "runStream"
+          ],
+          "python": [
+            "execute_streaming_sql"
+          ],
+          "go": [
+            "Query"
+          ]
+        }
+      ]
+    },
+    "logging": {
+      "resource_template": "projects/{project}/logs/{log}",
+      "selectors": {
+        "log": {
+          "javascript": [
+            "log"
+          ],
+          "python": [
+            "logger"
+          ],
+          "go": [
+            "Logger"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "logging.logEntries.create",
+          "javascript": [
+            "write",
+            "entry",
+            "info",
+            "error",
+            "warning"
+          ],
+          "python": [
+            "log_text",
+            "log_struct",
+            "log"
+          ],
+          "go": [
+            "Log",
+            "LogSync"
+          ]
+        },
+        {
+          "permission": "logging.logEntries.list",
+          "javascript": [
+            "getEntries"
+          ],
+          "python": [
+            "list_entries"
+          ],
+          "go": [
+            "Entries"
+          ]
+        }
+      ]
+    },
+    "cloudtranslate": {
+      "resource_template": "projects/{project}",
+      "selectors": {},
+      "methods": [
+        {
+          "permission": "cloudtranslate.generic.translate",
+          "javascript": [
+            "translate",
+            "translateText"
+          ],
+          "python": [
+            "translate",
+            "translate_text"
+          ],
+          "go": [
+            "Translate"
+          ]
+        },
+        {
+          "permission": "cloudtranslate.languages.list",
+          "javascript": [
+            "getLanguages"
+          ],
+          "python": [
+            "get_languages"
+          ],
+          "go": [
+            "SupportedLanguages"
+          ]
+        }
+      ]
+    },
+    "vision": {
+      "resource_template": "projects/{project}",
+      "selectors": {},
+      "methods": [
+        {
+          "permission": "serviceusage.services.use",
+          "javascript": [
+            "labelDetection",
+            "textDetection",
+            "faceDetection",
+            "annotateImage",
+            "objectLocalization"
+          ],
+          "python": [
+            "label_detection",
+            "text_detection",
+            "face_detection",
+            "annotate_image",
+            "object_localization"
+          ],
+          "go": [
+            "DetectLabels",
+            "DetectTexts",
+            "DetectFaces",
+            "AnnotateImage"
+          ]
+        }
+      ]
+    }
+  }
+}

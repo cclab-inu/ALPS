@@ -1,0 +1,851 @@
+{
+  "vendor": "azure",
+  "permission_style": "Provider/resourceType/action",
+  "resource_style": "arm_resource_id",
+  "modules": {
+    "javascript": {
+      "@azure/storage-blob": "storage-blob",
+      "@azure/storage-queue": "storage-queue",
+      "@azure/storage-file-share": "storage-file",
+      "@azure/data-tables": "storage-table",
+      "@azure/cosmos": "cosmos",
+      "@azure/service-bus": "servicebus",
+      "@azure/event-hubs": "eventhubs",
+      "@azure/keyvault-secrets": "keyvault-secrets",
+      "@azure/keyvault-keys": "keyvault-keys",
+      "@azure/app-configuration": "appconfig",
+      "@azure/search-documents": "search"
+    },
+    "python": {
+      "azure.storage.blob": "storage-blob",
+      "azure.storage.queue": "storage-queue",
+      "azure.storage.fileshare": "storage-file",
+      "azure.data.tables": "storage-table",
+      "azure.cosmos": "cosmos",
+      "azure.servicebus": "servicebus",
+      "azure.eventhub": "eventhubs",
+      "azure.keyvault.secrets": "keyvault-secrets",
+      "azure.keyvault.keys": "keyvault-keys",
+      "azure.appconfiguration": "appconfig",
+      "azure.search.documents": "search"
+    },
+    "go": {
+      "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob": "storage-blob",
+      "github.com/Azure/azure-sdk-for-go/sdk/storage/azqueue": "storage-queue",
+      "github.com/Azure/azure-sdk-for-go/sdk/data/aztables": "storage-table",
+      "github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos": "cosmos",
+      "github.com/Azure/azure-sdk-for-go/sdk/messaging/azservicebus": "servicebus",
+      "github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs": "eventhubs",
+      "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets": "keyvault-secrets",
+      "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys": "keyvault-keys"
+    }
+  },
+  "services": {
+    "storage-blob": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Storage/storageAccounts/{account}/blobServices/default/containers/{container}/blobs/{blob}",
+      "selectors": {
+        "container": {
+          "javascript": [
+            "getContainerClient"
+          ],
+          "python": [
+            "get_container_client"
+          ],
+          "go": [
+            "NewContainerClient",
+            "ServiceClient"
+          ]
+        },
+        "blob": {
+          "javascript": [
+            "getBlobClient",
+            "getBlockBlobClient",
+            "getAppendBlobClient",
+            "getPageBlobClient"
+          ],
+          "python": [
+            "get_blob_client"
+          ],
+          "go": [
+            "NewBlockBlobClient",
+            "NewBlobClient"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
+          "javascript": [
+            "download",
+            "downloadToBuffer",
+            "downloadToFile",
+            "getProperties",
+            "exists"
+          ],
+          "python": [
+            "download_blob",
+            "get_blob_properties",
+            "exists"
+          ],
+          "go": [
+            "DownloadStream",
+            "DownloadFile",
+            "GetProperties"
+          ],
+          "args": {
+            "go": {
+              "container": 1,
+              "blob": 2
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
+          "javascript": [
+            "upload",
+            "uploadData",
+            "uploadFile",
+            "uploadStream",
+            "uploadBrowserData",
+            "syncUploadFromURL",
+            "setMetadata",
+            "appendBlock"
+          ],
+          "python": [
+            "upload_blob",
+            "set_blob_metadata",
+            "append_block",
+            "stage_block",
+            "commit_block_list"
+          ],
+          "go": [
+            "Upload",
+            "UploadStream",
+            "UploadFile",
+            "UploadBuffer",
+            "SetMetadata"
+          ],
+          "args": {
+            "go": {
+              "container": 1,
+              "blob": 2
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete",
+          "javascript": [
+            "delete",
+            "deleteIfExists",
+            "deleteBlob"
+          ],
+          "python": [
+            "delete_blob"
+          ],
+          "go": [
+            "Delete",
+            "DeleteBlob"
+          ],
+          "args": {
+            "go": {
+              "container": 1,
+              "blob": 2
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+          "javascript": [
+            "listBlobsFlat",
+            "listBlobsByHierarchy",
+            "listContainers"
+          ],
+          "python": [
+            "list_blobs",
+            "walk_blobs",
+            "list_containers"
+          ],
+          "go": [
+            "NewListBlobsFlatPager",
+            "NewListContainersPager"
+          ],
+          "args": {
+            "go": {
+              "container": 1
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/write",
+          "javascript": [
+            "create",
+            "createIfNotExists",
+            "createContainer"
+          ],
+          "python": [
+            "create_container"
+          ],
+          "go": [
+            "CreateContainer"
+          ],
+          "args": {
+            "go": {
+              "container": 1
+            }
+          }
+        }
+      ]
+    },
+    "storage-queue": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Storage/storageAccounts/{account}/queueServices/default/queues/{queue}",
+      "selectors": {
+        "queue": {
+          "javascript": [
+            "getQueueClient"
+          ],
+          "python": [
+            "get_queue_client"
+          ],
+          "go": [
+            "NewQueueClient"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.Storage/storageAccounts/queueServices/queues/messages/add/action",
+          "javascript": [
+            "sendMessage"
+          ],
+          "python": [
+            "send_message"
+          ],
+          "go": [
+            "EnqueueMessage"
+          ],
+          "args": {
+            "go": {
+              "queue": 1
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.Storage/storageAccounts/queueServices/queues/messages/read",
+          "javascript": [
+            "receiveMessages",
+            "peekMessages"
+          ],
+          "python": [
+            "receive_messages",
+            "peek_messages"
+          ],
+          "go": [
+            "DequeueMessage",
+            "PeekMessage"
+          ]
+        },
+        {
+          "permission": "Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete",
+          "javascript": [
+            "deleteMessage",
+            "clearMessages"
+          ],
+          "python": [
+            "delete_message",
+            "clear_messages"
+          ],
+          "go": [
+            "DeleteMessage",
+            "ClearMessages"
+          ]
+        }
+      ]
+    },
+    "storage-table": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Storage/storageAccounts/{account}/tableServices/default/tables/{table}",
+      "selectors": {
+        "table": {
+          "javascript": [
+            "getTableClient"
+          ],
+          "python": [
+            "get_table_client"
+          ],
+          "go": [
+            "NewClient"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.Storage/storageAccounts/tableServices/tables/entities/read",
+          "javascript": [
+            "getEntity",
+            "listEntities"
+          ],
+          "python": [
+            "get_entity",
+            "list_entities",
+            "query_entities"
+          ],
+          "go": [
+            "GetEntity",
+            "NewListEntitiesPager"
+          ]
+        },
+        {
+          "permission": "Microsoft.Storage/storageAccounts/tableServices/tables/entities/write",
+          "javascript": [
+            "createEntity",
+            "updateEntity",
+            "upsertEntity"
+          ],
+          "python": [
+            "create_entity",
+            "update_entity",
+            "upsert_entity"
+          ],
+          "go": [
+            "AddEntity",
+            "UpdateEntity",
+            "UpsertEntity"
+          ]
+        },
+        {
+          "permission": "Microsoft.Storage/storageAccounts/tableServices/tables/entities/delete",
+          "javascript": [
+            "deleteEntity"
+          ],
+          "python": [
+            "delete_entity"
+          ],
+          "go": [
+            "DeleteEntity"
+          ]
+        }
+      ]
+    },
+    "cosmos": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.DocumentDB/databaseAccounts/{cosmos_account}/sqlDatabases/{database}/containers/{container}",
+      "selectors": {
+        "database": {
+          "javascript": [
+            "database"
+          ],
+          "python": [
+            "get_database_client"
+          ],
+          "go": [
+            "NewDatabase"
+          ]
+        },
+        "container": {
+          "javascript": [
+            "container"
+          ],
+          "python": [
+            "get_container_client"
+          ],
+          "go": [
+            "NewContainer"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read",
+          "javascript": [
+            "read",
+            "fetchAll",
+            "fetchNext",
+            "query"
+          ],
+          "python": [
+            "read_item",
+            "query_items",
+            "read_all_items"
+          ],
+          "go": [
+            "ReadItem",
+            "NewQueryItemsPager"
+          ]
+        },
+        {
+          "permission": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/create",
+          "javascript": [
+            "create",
+            "upsert"
+          ],
+          "python": [
+            "create_item",
+            "upsert_item"
+          ],
+          "go": [
+            "CreateItem",
+            "UpsertItem"
+          ]
+        },
+        {
+          "permission": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace",
+          "javascript": [
+            "replace"
+          ],
+          "python": [
+            "replace_item"
+          ],
+          "go": [
+            "ReplaceItem"
+          ]
+        },
+        {
+          "permission": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/delete",
+          "javascript": [
+            "delete"
+          ],
+          "python": [
+            "delete_item"
+          ],
+          "go": [
+            "DeleteItem"
+          ]
+        }
+      ]
+    },
+    "servicebus": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.ServiceBus/namespaces/{namespace}/queues/{queue}",
+      "selectors": {
+        "queue": {
+          "javascript": [
+            "createSender",
+            "createReceiver"
+          ],
+          "python": [
+            "get_queue_sender",
+            "get_queue_receiver",
+            "get_topic_sender",
+            "get_subscription_receiver"
+          ],
+          "go": [
+            "NewSender",
+            "NewReceiverForQueue"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.ServiceBus/namespaces/queues/messages/send/action",
+          "javascript": [
+            "sendMessages",
+            "scheduleMessages"
+          ],
+          "python": [
+            "send_messages",
+            "schedule_messages"
+          ],
+          "go": [
+            "SendMessage",
+            "SendMessageBatch"
+          ]
+        },
+        {
+          "permission": "Microsoft.ServiceBus/namespaces/queues/messages/receive/action",
+          "javascript": [
+            "receiveMessages",
+            "peekMessages",
+            "subscribe"
+          ],
+          "python": [
+            "receive_messages",
+            "peek_messages"
+          ],
+          "go": [
+            "ReceiveMessages",
+            "PeekMessages"
+          ]
+        },
+        {
+          "permission": "Microsoft.ServiceBus/namespaces/queues/messages/complete/action",
+          "javascript": [
+            "completeMessage",
+            "abandonMessage",
+            "deadLetterMessage"
+          ],
+          "python": [
+            "complete_message",
+            "abandon_message",
+            "dead_letter_message"
+          ],
+          "go": [
+            "CompleteMessage",
+            "AbandonMessage",
+            "DeadLetterMessage"
+          ]
+        }
+      ]
+    },
+    "eventhubs": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.EventHub/namespaces/{namespace}/eventhubs/{eventhub}",
+      "selectors": {
+        "eventhub": {
+          "javascript": [
+            "EventHubProducerClient",
+            "EventHubConsumerClient"
+          ],
+          "python": [
+            "EventHubProducerClient",
+            "EventHubConsumerClient"
+          ],
+          "go": [
+            "NewProducerClient",
+            "NewConsumerClient"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.EventHub/namespaces/eventhubs/messages/send/action",
+          "javascript": [
+            "sendBatch",
+            "createBatch"
+          ],
+          "python": [
+            "send_batch",
+            "send_event"
+          ],
+          "go": [
+            "SendEventDataBatch"
+          ]
+        },
+        {
+          "permission": "Microsoft.EventHub/namespaces/eventhubs/messages/receive/action",
+          "javascript": [
+            "subscribe",
+            "getPartitionIds"
+          ],
+          "python": [
+            "receive",
+            "receive_batch"
+          ],
+          "go": [
+            "ReceiveEvents"
+          ]
+        }
+      ]
+    },
+    "keyvault-secrets": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.KeyVault/vaults/{vault}/secrets/{secret}",
+      "selectors": {
+        "secret": {
+          "javascript": [
+            "getSecret"
+          ],
+          "python": [
+            "get_secret"
+          ],
+          "go": [
+            "GetSecret"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+          "javascript": [
+            "getSecret"
+          ],
+          "python": [
+            "get_secret"
+          ],
+          "go": [
+            "GetSecret"
+          ],
+          "args": {
+            "go": {
+              "secret": 1
+            },
+            "python": {
+              "secret": 0
+            },
+            "javascript": {
+              "secret": 0
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.KeyVault/vaults/secrets/setSecret/action",
+          "javascript": [
+            "setSecret"
+          ],
+          "python": [
+            "set_secret"
+          ],
+          "go": [
+            "SetSecret"
+          ],
+          "args": {
+            "go": {
+              "secret": 1
+            },
+            "python": {
+              "secret": 0
+            },
+            "javascript": {
+              "secret": 0
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.KeyVault/vaults/secrets/deleteSecret/action",
+          "javascript": [
+            "beginDeleteSecret"
+          ],
+          "python": [
+            "begin_delete_secret"
+          ],
+          "go": [
+            "DeleteSecret"
+          ],
+          "args": {
+            "go": {
+              "secret": 1
+            },
+            "python": {
+              "secret": 0
+            },
+            "javascript": {
+              "secret": 0
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.KeyVault/vaults/secrets/readMetadata/action",
+          "javascript": [
+            "listPropertiesOfSecrets"
+          ],
+          "python": [
+            "list_properties_of_secrets"
+          ],
+          "go": [
+            "NewListSecretPropertiesPager"
+          ],
+          "args": {
+            "go": {
+              "secret": 1
+            },
+            "python": {
+              "secret": 0
+            },
+            "javascript": {
+              "secret": 0
+            }
+          }
+        }
+      ],
+      "request_params": {
+        "secret": [
+          "name"
+        ]
+      }
+    },
+    "keyvault-keys": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.KeyVault/vaults/{vault}/keys/{key}",
+      "selectors": {
+        "key": {
+          "javascript": [
+            "getKey"
+          ],
+          "python": [
+            "get_key"
+          ],
+          "go": [
+            "GetKey"
+          ]
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.KeyVault/vaults/keys/read",
+          "javascript": [
+            "getKey",
+            "listPropertiesOfKeys"
+          ],
+          "python": [
+            "get_key",
+            "list_properties_of_keys"
+          ],
+          "go": [
+            "GetKey"
+          ]
+        },
+        {
+          "permission": "Microsoft.KeyVault/vaults/keys/create",
+          "javascript": [
+            "createKey",
+            "createRsaKey",
+            "createEcKey"
+          ],
+          "python": [
+            "create_key",
+            "create_rsa_key",
+            "create_ec_key"
+          ],
+          "go": [
+            "CreateKey"
+          ]
+        },
+        {
+          "permission": "Microsoft.KeyVault/vaults/keys/encrypt/action",
+          "javascript": [
+            "encrypt",
+            "wrapKey"
+          ],
+          "python": [
+            "encrypt",
+            "wrap_key"
+          ],
+          "go": [
+            "Encrypt",
+            "WrapKey"
+          ]
+        },
+        {
+          "permission": "Microsoft.KeyVault/vaults/keys/decrypt/action",
+          "javascript": [
+            "decrypt",
+            "unwrapKey"
+          ],
+          "python": [
+            "decrypt",
+            "unwrap_key"
+          ],
+          "go": [
+            "Decrypt",
+            "UnwrapKey"
+          ]
+        },
+        {
+          "permission": "Microsoft.KeyVault/vaults/keys/sign/action",
+          "javascript": [
+            "sign",
+            "signData"
+          ],
+          "python": [
+            "sign",
+            "sign_data"
+          ],
+          "go": [
+            "Sign"
+          ]
+        }
+      ]
+    },
+    "appconfig": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.AppConfiguration/configurationStores/{store}",
+      "selectors": {},
+      "methods": [
+        {
+          "permission": "Microsoft.AppConfiguration/configurationStores/keyValues/read",
+          "javascript": [
+            "getConfigurationSetting",
+            "listConfigurationSettings"
+          ],
+          "python": [
+            "get_configuration_setting",
+            "list_configuration_settings"
+          ],
+          "go": [
+            "GetSetting"
+          ],
+          "args": {
+            "javascript": {
+              "key": 0
+            }
+          }
+        },
+        {
+          "permission": "Microsoft.AppConfiguration/configurationStores/keyValues/write",
+          "javascript": [
+            "setConfigurationSetting",
+            "addConfigurationSetting"
+          ],
+          "python": [
+            "set_configuration_setting",
+            "add_configuration_setting"
+          ],
+          "go": [
+            "SetSetting",
+            "AddSetting"
+          ]
+        },
+        {
+          "permission": "Microsoft.AppConfiguration/configurationStores/keyValues/delete",
+          "javascript": [
+            "deleteConfigurationSetting"
+          ],
+          "python": [
+            "delete_configuration_setting"
+          ],
+          "go": [
+            "DeleteSetting"
+          ]
+        }
+      ]
+    },
+    "search": {
+      "resource_template": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Search/searchServices/{service}/indexes/{index}",
+      "selectors": {
+        "index": {
+          "javascript": [
+            "getSearchClient"
+          ],
+          "python": [
+            "get_search_client"
+          ],
+          "go": []
+        }
+      },
+      "methods": [
+        {
+          "permission": "Microsoft.Search/searchServices/indexes/documents/read",
+          "javascript": [
+            "search",
+            "getDocument",
+            "suggest",
+            "autocomplete"
+          ],
+          "python": [
+            "search",
+            "get_document",
+            "suggest",
+            "autocomplete"
+          ],
+          "go": []
+        },
+        {
+          "permission": "Microsoft.Search/searchServices/indexes/documents/write",
+          "javascript": [
+            "uploadDocuments",
+            "mergeDocuments",
+            "mergeOrUploadDocuments"
+          ],
+          "python": [
+            "upload_documents",
+            "merge_documents",
+            "merge_or_upload_documents"
+          ],
+          "go": []
+        },
+        {
+          "permission": "Microsoft.Search/searchServices/indexes/documents/delete",
+          "javascript": [
+            "deleteDocuments"
+          ],
+          "python": [
+            "delete_documents"
+          ],
+          "go": []
+        }
+      ]
+    }
+  }
+}

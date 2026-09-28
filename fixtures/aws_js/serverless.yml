@@ -1,0 +1,28 @@
+service: alps-aws-js
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-northeast-2
+  environment:
+    ORDER_TABLE: prod-Orders
+    ARCHIVE_BUCKET: alps-archive-prod
+    ORDER_TOPIC_ARN: arn:aws:sns:ap-northeast-2:123456789012:order-events
+    ARCHIVE_QUEUE_URL: https://sqs.ap-northeast-2.amazonaws.com/123456789012/archive-queue
+    WORKER_FUNCTION: alps-aws-js-worker
+    ORDER_STATE_MACHINE: arn:aws:states:ap-northeast-2:123456789012:stateMachine:order-flow
+functions:
+  createOrder:
+    handler: src/handler.createOrder
+    events:
+      - httpApi: 'POST /orders'
+  listOrders:
+    handler: src/handler.listOrders
+  archive:
+    handler: src/handler.archive
+  fanOut:
+    handler: src/handler.fanOut
+  report:
+    handler: src/handler_v3.report
+    environment:
+      REPORT_TABLE: prod-Reports
+      REPORT_BUCKET: alps-reports-prod

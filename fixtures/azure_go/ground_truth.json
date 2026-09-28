@@ -1,0 +1,28 @@
+{
+  "fixture": "azure_go",
+  "account_id": "123456789012",
+  "region": "ap-northeast-2",
+  "note": "Hand-derived from the fixture source; the reference for section 5.3.1.",
+  "requirements": [
+    {
+      "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.Storage/storageAccounts/alpsprod/blobServices/default/containers/uploads/blobs/incoming/*.json",
+      "function": "Handle"
+    },
+    {
+      "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.Storage/storageAccounts/alpsprod/blobServices/default/containers/reference-data/blobs/lookup.csv",
+      "function": "Handle"
+    },
+    {
+      "permission": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/create",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.DocumentDB/databaseAccounts/alps/sqlDatabases/orders-db/containers/orders",
+      "function": "Handle"
+    },
+    {
+      "permission": "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.KeyVault/vaults/alps-prod/secrets/payments-api-key",
+      "function": "Handle"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+name: projects/alps-demo/locations/asia-northeast3/functions/ingest-py
+runtime: python311
+entryPoint: ingest
+serviceConfig:
+  environmentVariables:
+    RAW_BUCKET: alps-raw-prod
+    INGEST_TOPIC: ingest-events
+    ORDER_COLLECTION: orders
+    BQ_DATASET: analytics
+    API_SECRET: payments-api-key

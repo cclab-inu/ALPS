@@ -1,0 +1,28 @@
+{
+  "fixture": "google_go",
+  "account_id": "123456789012",
+  "region": "ap-northeast-2",
+  "note": "Hand-derived from the fixture source; the reference for section 5.3.1.",
+  "requirements": [
+    {
+      "permission": "storage.objects.create",
+      "resource": "projects/_/buckets/alps-raw-prod/objects/incoming/*.json",
+      "function": "Ingest"
+    },
+    {
+      "permission": "storage.objects.get",
+      "resource": "projects/_/buckets/alps-reference-data/objects/lookup.csv",
+      "function": "Ingest"
+    },
+    {
+      "permission": "pubsub.topics.publish",
+      "resource": "projects/alps-demo/topics/ingest-events",
+      "function": "Ingest"
+    },
+    {
+      "permission": "datastore.entities.update",
+      "resource": "projects/alps-demo/databases/(default)/documents/orders/*",
+      "function": "Ingest"
+    }
+  ]
+}

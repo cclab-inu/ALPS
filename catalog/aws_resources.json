@@ -1,0 +1,645 @@
+{
+  "_comment": "Curated AWS resource-scoping metadata for ALPS. `iam_prefix` normalises the SDK client name used by the legacy query to the real IAM service prefix (e.g. the SDK client `stepfunctions` issues `states:*` actions). `params` lists the request-parameter names that carry a resource identifier, in ARN-composition order.",
+  "services": {
+    "dynamodb": {
+      "iam_prefix": "dynamodb",
+      "kind": "table",
+      "params": [
+        "TableName"
+      ],
+      "arn": "arn:aws:dynamodb:{region}:{account}:table/{TableName}"
+    },
+    "dynamodbstreams": {
+      "iam_prefix": "dynamodb",
+      "kind": "stream",
+      "params": [
+        "StreamArn"
+      ],
+      "arn": "{StreamArn}"
+    },
+    "s3": {
+      "iam_prefix": "s3",
+      "kind": "object",
+      "params": [
+        "Bucket",
+        "Key"
+      ],
+      "arn": "arn:aws:s3:::{Bucket}/{Key}"
+    },
+    "s3control": {
+      "iam_prefix": "s3",
+      "kind": "accesspoint",
+      "params": [
+        "Name",
+        "Bucket"
+      ],
+      "arn": "arn:aws:s3:::{Bucket}"
+    },
+    "lambda": {
+      "iam_prefix": "lambda",
+      "kind": "function",
+      "params": [
+        "FunctionName"
+      ],
+      "arn": "arn:aws:lambda:{region}:{account}:function:{FunctionName}"
+    },
+    "sns": {
+      "iam_prefix": "sns",
+      "kind": "topic",
+      "params": [
+        "TopicArn",
+        "TargetArn",
+        "Name"
+      ],
+      "arn": "arn:aws:sns:{region}:{account}:{Name}"
+    },
+    "sqs": {
+      "iam_prefix": "sqs",
+      "kind": "queue",
+      "params": [
+        "QueueUrl",
+        "QueueName"
+      ],
+      "arn": "arn:aws:sqs:{region}:{account}:{QueueName}"
+    },
+    "secretsmanager": {
+      "iam_prefix": "secretsmanager",
+      "kind": "secret",
+      "params": [
+        "SecretId",
+        "Name"
+      ],
+      "arn": "arn:aws:secretsmanager:{region}:{account}:secret:{SecretId}"
+    },
+    "kms": {
+      "iam_prefix": "kms",
+      "kind": "key",
+      "params": [
+        "KeyId"
+      ],
+      "arn": "arn:aws:kms:{region}:{account}:key/{KeyId}"
+    },
+    "ssm": {
+      "iam_prefix": "ssm",
+      "kind": "parameter",
+      "params": [
+        "Name",
+        "Names"
+      ],
+      "arn": "arn:aws:ssm:{region}:{account}:parameter/{Name}"
+    },
+    "stepfunctions": {
+      "iam_prefix": "states",
+      "kind": "statemachine",
+      "params": [
+        "stateMachineArn",
+        "executionArn"
+      ],
+      "arn": "{stateMachineArn}"
+    },
+    "eventbridge": {
+      "iam_prefix": "events",
+      "kind": "eventbus",
+      "params": [
+        "EventBusName",
+        "Name"
+      ],
+      "arn": "arn:aws:events:{region}:{account}:event-bus/{EventBusName}"
+    },
+    "cloudwatchevents": {
+      "iam_prefix": "events",
+      "kind": "rule",
+      "params": [
+        "Name",
+        "EventBusName"
+      ],
+      "arn": "arn:aws:events:{region}:{account}:rule/{Name}"
+    },
+    "kinesis": {
+      "iam_prefix": "kinesis",
+      "kind": "stream",
+      "params": [
+        "StreamName",
+        "StreamARN"
+      ],
+      "arn": "arn:aws:kinesis:{region}:{account}:stream/{StreamName}"
+    },
+    "firehose": {
+      "iam_prefix": "firehose",
+      "kind": "deliverystream",
+      "params": [
+        "DeliveryStreamName"
+      ],
+      "arn": "arn:aws:firehose:{region}:{account}:deliverystream/{DeliveryStreamName}"
+    },
+    "cloudwatchlogs": {
+      "iam_prefix": "logs",
+      "kind": "loggroup",
+      "params": [
+        "logGroupName",
+        "logStreamName"
+      ],
+      "arn": "arn:aws:logs:{region}:{account}:log-group:{logGroupName}"
+    },
+    "cloudwatch": {
+      "iam_prefix": "cloudwatch",
+      "kind": "alarm",
+      "params": [
+        "AlarmName",
+        "Namespace"
+      ],
+      "arn": "arn:aws:cloudwatch:{region}:{account}:alarm:{AlarmName}"
+    },
+    "ses": {
+      "iam_prefix": "ses",
+      "kind": "identity",
+      "params": [
+        "Source",
+        "ConfigurationSetName"
+      ],
+      "arn": "arn:aws:ses:{region}:{account}:identity/{Source}"
+    },
+    "sesv2": {
+      "iam_prefix": "ses",
+      "kind": "identity",
+      "params": [
+        "FromEmailAddress",
+        "EmailIdentity"
+      ],
+      "arn": "arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+    },
+    "sts": {
+      "iam_prefix": "sts",
+      "kind": "role",
+      "params": [
+        "RoleArn"
+      ],
+      "arn": "{RoleArn}"
+    },
+    "apigatewaymanagementapi": {
+      "iam_prefix": "execute-api",
+      "kind": "connection",
+      "params": [
+        "ConnectionId"
+      ],
+      "arn": "arn:aws:execute-api:{region}:{account}:*/*/POST/@connections/{ConnectionId}"
+    },
+    "athena": {
+      "iam_prefix": "athena",
+      "kind": "workgroup",
+      "params": [
+        "WorkGroup",
+        "QueryExecutionId"
+      ],
+      "arn": "arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+    },
+    "glue": {
+      "iam_prefix": "glue",
+      "kind": "table",
+      "params": [
+        "DatabaseName",
+        "TableName"
+      ],
+      "arn": "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+    },
+    "es": {
+      "iam_prefix": "es",
+      "kind": "domain",
+      "params": [
+        "DomainName"
+      ],
+      "arn": "arn:aws:es:{region}:{account}:domain/{DomainName}"
+    },
+    "opensearch": {
+      "iam_prefix": "es",
+      "kind": "domain",
+      "params": [
+        "DomainName"
+      ],
+      "arn": "arn:aws:es:{region}:{account}:domain/{DomainName}"
+    },
+    "rdsdataservice": {
+      "iam_prefix": "rds-data",
+      "kind": "cluster",
+      "params": [
+        "resourceArn",
+        "secretArn"
+      ],
+      "arn": "{resourceArn}"
+    },
+    "rds": {
+      "iam_prefix": "rds",
+      "kind": "db",
+      "params": [
+        "DBInstanceIdentifier",
+        "DBClusterIdentifier"
+      ],
+      "arn": "arn:aws:rds:{region}:{account}:db:{DBInstanceIdentifier}"
+    },
+    "cognitoidentityserviceprovider": {
+      "iam_prefix": "cognito-idp",
+      "kind": "userpool",
+      "params": [
+        "UserPoolId"
+      ],
+      "arn": "arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+    },
+    "cognitoidentity": {
+      "iam_prefix": "cognito-identity",
+      "kind": "identitypool",
+      "params": [
+        "IdentityPoolId"
+      ],
+      "arn": "arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+    },
+    "elbv2": {
+      "iam_prefix": "elasticloadbalancing",
+      "kind": "loadbalancer",
+      "params": [
+        "LoadBalancerArn",
+        "TargetGroupArn"
+      ],
+      "arn": "{LoadBalancerArn}"
+    },
+    "elb": {
+      "iam_prefix": "elasticloadbalancing",
+      "kind": "loadbalancer",
+      "params": [
+        "LoadBalancerName"
+      ],
+      "arn": "arn:aws:elasticloadbalancing:{region}:{account}:loadbalancer/{LoadBalancerName}"
+    },
+    "ec2": {
+      "iam_prefix": "ec2",
+      "kind": "instance",
+      "params": [
+        "InstanceId",
+        "InstanceIds"
+      ],
+      "arn": "arn:aws:ec2:{region}:{account}:instance/{InstanceId}"
+    },
+    "ecs": {
+      "iam_prefix": "ecs",
+      "kind": "task",
+      "params": [
+        "cluster",
+        "taskDefinition"
+      ],
+      "arn": "arn:aws:ecs:{region}:{account}:cluster/{cluster}"
+    },
+    "ecr": {
+      "iam_prefix": "ecr",
+      "kind": "repository",
+      "params": [
+        "repositoryName"
+      ],
+      "arn": "arn:aws:ecr:{region}:{account}:repository/{repositoryName}"
+    },
+    "eventbridgescheduler": {
+      "iam_prefix": "scheduler",
+      "kind": "schedule",
+      "params": [
+        "Name",
+        "GroupName"
+      ],
+      "arn": "arn:aws:scheduler:{region}:{account}:schedule/{GroupName}/{Name}"
+    },
+    "timestreamwrite": {
+      "iam_prefix": "timestream",
+      "kind": "table",
+      "params": [
+        "DatabaseName",
+        "TableName"
+      ],
+      "arn": "arn:aws:timestream:{region}:{account}:database/{DatabaseName}/table/{TableName}"
+    },
+    "timestreamquery": {
+      "iam_prefix": "timestream",
+      "kind": "database",
+      "params": [
+        "DatabaseName"
+      ],
+      "arn": "arn:aws:timestream:{region}:{account}:database/{DatabaseName}"
+    },
+    "appsync": {
+      "iam_prefix": "appsync",
+      "kind": "graphqlapi",
+      "params": [
+        "apiId"
+      ],
+      "arn": "arn:aws:appsync:{region}:{account}:apis/{apiId}"
+    },
+    "iot": {
+      "iam_prefix": "iot",
+      "kind": "topic",
+      "params": [
+        "topic",
+        "thingName"
+      ],
+      "arn": "arn:aws:iot:{region}:{account}:topic/{topic}"
+    },
+    "iotdata": {
+      "iam_prefix": "iot",
+      "kind": "topic",
+      "params": [
+        "topic",
+        "thingName"
+      ],
+      "arn": "arn:aws:iot:{region}:{account}:topic/{topic}"
+    },
+    "efs": {
+      "iam_prefix": "elasticfilesystem",
+      "kind": "filesystem",
+      "params": [
+        "FileSystemId"
+      ],
+      "arn": "arn:aws:elasticfilesystem:{region}:{account}:file-system/{FileSystemId}"
+    },
+    "sagemakerruntime": {
+      "iam_prefix": "sagemaker",
+      "kind": "endpoint",
+      "params": [
+        "EndpointName"
+      ],
+      "arn": "arn:aws:sagemaker:{region}:{account}:endpoint/{EndpointName}"
+    },
+    "bedrockruntime": {
+      "iam_prefix": "bedrock",
+      "kind": "model",
+      "params": [
+        "modelId"
+      ],
+      "arn": "arn:aws:bedrock:{region}::foundation-model/{modelId}"
+    },
+    "textract": {
+      "iam_prefix": "textract",
+      "kind": "*",
+      "params": [],
+      "arn": "*"
+    },
+    "rekognition": {
+      "iam_prefix": "rekognition",
+      "kind": "collection",
+      "params": [
+        "CollectionId"
+      ],
+      "arn": "arn:aws:rekognition:{region}:{account}:collection/{CollectionId}"
+    },
+    "comprehend": {
+      "iam_prefix": "comprehend",
+      "kind": "*",
+      "params": [],
+      "arn": "*"
+    },
+    "translate": {
+      "iam_prefix": "translate",
+      "kind": "*",
+      "params": [],
+      "arn": "*"
+    },
+    "polly": {
+      "iam_prefix": "polly",
+      "kind": "lexicon",
+      "params": [
+        "Name"
+      ],
+      "arn": "arn:aws:polly:{region}:{account}:lexicon/{Name}"
+    },
+    "xray": {
+      "iam_prefix": "xray",
+      "kind": "*",
+      "params": [],
+      "arn": "*"
+    },
+    "iam": {
+      "iam_prefix": "iam",
+      "kind": "role",
+      "params": [
+        "RoleName",
+        "PolicyArn",
+        "UserName"
+      ],
+      "arn": "arn:aws:iam::{account}:role/{RoleName}"
+    },
+    "organizations": {
+      "iam_prefix": "organizations",
+      "kind": "account",
+      "params": [
+        "AccountId"
+      ],
+      "arn": "*"
+    }
+  },
+  "sdk_client_aliases": {
+    "_comment": "JS SDK v2 constructor / v3 client-package name -> catalog service key.",
+    "DynamoDB": "dynamodb",
+    "DocumentClient": "dynamodb",
+    "DynamoDBClient": "dynamodb",
+    "DynamoDBDocumentClient": "dynamodb",
+    "S3": "s3",
+    "S3Client": "s3",
+    "Lambda": "lambda",
+    "LambdaClient": "lambda",
+    "SNS": "sns",
+    "SNSClient": "sns",
+    "SQS": "sqs",
+    "SQSClient": "sqs",
+    "SecretsManager": "secretsmanager",
+    "SecretsManagerClient": "secretsmanager",
+    "KMS": "kms",
+    "KMSClient": "kms",
+    "SSM": "ssm",
+    "SSMClient": "ssm",
+    "StepFunctions": "stepfunctions",
+    "SFN": "stepfunctions",
+    "SFNClient": "stepfunctions",
+    "EventBridge": "eventbridge",
+    "EventBridgeClient": "eventbridge",
+    "CloudWatchEvents": "cloudwatchevents",
+    "Kinesis": "kinesis",
+    "KinesisClient": "kinesis",
+    "Firehose": "firehose",
+    "FirehoseClient": "firehose",
+    "CloudWatchLogs": "cloudwatchlogs",
+    "CloudWatchLogsClient": "cloudwatchlogs",
+    "CloudWatch": "cloudwatch",
+    "CloudWatchClient": "cloudwatch",
+    "SES": "ses",
+    "SESClient": "ses",
+    "SESv2": "sesv2",
+    "STS": "sts",
+    "STSClient": "sts",
+    "ApiGatewayManagementApi": "apigatewaymanagementapi",
+    "Athena": "athena",
+    "Glue": "glue",
+    "ES": "es",
+    "OpenSearch": "opensearch",
+    "RDSDataService": "rdsdataservice",
+    "RDS": "rds",
+    "CognitoIdentityServiceProvider": "cognitoidentityserviceprovider",
+    "CognitoIdentity": "cognitoidentity",
+    "ELBv2": "elbv2",
+    "ELB": "elb",
+    "EC2": "ec2",
+    "ECS": "ecs",
+    "ECR": "ecr",
+    "TimestreamWrite": "timestreamwrite",
+    "TimestreamQuery": "timestreamquery",
+    "AppSync": "appsync",
+    "Iot": "iot",
+    "IotData": "iotdata",
+    "EFS": "efs",
+    "SageMakerRuntime": "sagemakerruntime",
+    "BedrockRuntime": "bedrockruntime",
+    "Textract": "textract",
+    "Rekognition": "rekognition",
+    "Comprehend": "comprehend",
+    "Translate": "translate",
+    "Polly": "polly",
+    "XRay": "xray",
+    "IAM": "iam",
+    "Organizations": "organizations"
+  },
+  "method_aliases": {
+    "_comment": "SDK surfaces whose method or command names are NOT derivable from the API action: the DynamoDB DocumentClient (v2 methods and the v3 `@aws-sdk/lib-dynamodb` commands), boto3 resource-level helpers, and the S3 managed-transfer helpers. The legacy ALPS query missed all of these, which covers the most common serverless data-access idiom.",
+    "dynamodb": {
+      "javascript": {
+        "put": "PutItem",
+        "get": "GetItem",
+        "delete": "DeleteItem",
+        "update": "UpdateItem",
+        "batchGet": "BatchGetItem",
+        "batchWrite": "BatchWriteItem",
+        "transactGet": "TransactGetItems",
+        "transactWrite": "TransactWriteItems",
+        "PutCommand": "PutItem",
+        "GetCommand": "GetItem",
+        "UpdateCommand": "UpdateItem",
+        "DeleteCommand": "DeleteItem",
+        "BatchGetCommand": "BatchGetItem",
+        "BatchWriteCommand": "BatchWriteItem",
+        "TransactGetCommand": "TransactGetItems",
+        "TransactWriteCommand": "TransactWriteItems"
+      },
+      "python": {
+        "put_item": "PutItem",
+        "get_item": "GetItem",
+        "delete_item": "DeleteItem",
+        "update_item": "UpdateItem",
+        "batch_writer": "BatchWriteItem"
+      },
+      "go": {}
+    },
+    "s3": {
+      "javascript": {
+        "upload": "PutObject",
+        "getSignedUrl": "GetObject",
+        "getSignedUrlPromise": "GetObject",
+        "Upload": "PutObject"
+      },
+      "python": {
+        "upload_file": "PutObject",
+        "upload_fileobj": "PutObject",
+        "download_file": "GetObject",
+        "download_fileobj": "GetObject",
+        "generate_presigned_url": "GetObject",
+        "get": "GetObject",
+        "put": "PutObject"
+      },
+      "go": {}
+    },
+    "sqs": {
+      "javascript": {},
+      "python": {
+        "send_message": "SendMessage",
+        "receive_message": "ReceiveMessage"
+      },
+      "go": {}
+    },
+    "secretsmanager": {
+      "javascript": {},
+      "python": {
+        "get_secret_value": "GetSecretValue"
+      },
+      "go": {}
+    }
+  },
+  "selectors": {
+    "_comment": "boto3 *resource* API selectors: `dynamodb.Table(T).put_item(...)` carries the resource name on the selector, not on the operation. Values are {method: {param: arg_index}}.",
+    "dynamodb": {
+      "python": {
+        "Table": {
+          "TableName": 0
+        }
+      }
+    },
+    "s3": {
+      "python": {
+        "Bucket": {
+          "Bucket": 0
+        },
+        "Object": {
+          "Bucket": 0,
+          "Key": 1
+        }
+      }
+    },
+    "sqs": {
+      "python": {
+        "Queue": {
+          "QueueUrl": 0
+        }
+      }
+    },
+    "sns": {
+      "python": {
+        "Topic": {
+          "TopicArn": 0
+        }
+      }
+    }
+  },
+  "iam_prefix_overrides": {
+    "_comment": "SDK client name -> IAM service prefix, for clients that carry a suffix the permission does not (`TranscribeService` issues `transcribe:*`). Separate from `services` because these need no resource scoping, only a correct prefix.",
+    "transcribeservice": "transcribe",
+    "forecastservice": "forecast",
+    "forecastqueryservice": "forecast",
+    "lexmodelbuildingservice": "lex",
+    "lexruntime": "lex",
+    "configservice": "config",
+    "directoryservice": "ds",
+    "databasemigrationservice": "dms",
+    "applicationdiscoveryservice": "discovery",
+    "costandusagereportservice": "cur",
+    "resourcegroupstaggingapi": "tag",
+    "marketplaceentitlementservice": "aws-marketplace",
+    "iot1clickdevicesservice": "iot1click",
+    "ioteventsdata": "iotevents",
+    "appconfigdata": "appconfig",
+    "cloudtraildata": "cloudtrail",
+    "redshiftdata": "redshift-data",
+    "neptunedata": "neptune-db",
+    "finspacedata": "finspace-api",
+    "paymentcryptographydata": "payment-cryptography",
+    "augmentedairuntime": "sagemaker",
+    "featurestoreruntime": "sagemaker",
+    "personalizeruntime": "personalize",
+    "bedrockagentruntime": "bedrock",
+    "kinesisvideoarchivedmedia": "kinesisvideo",
+    "kinesisvideomedia": "kinesisvideo",
+    "kinesisvideosignalingchannels": "kinesisvideo",
+    "kinesisanalyticsv2": "kinesisanalytics",
+    "mediastoredata": "mediastore",
+    "sagemakerfeaturestoreruntime": "sagemaker",
+    "wafregional": "waf-regional",
+    "route53recoverycluster": "route53-recovery-cluster",
+    "route53recoverycontrolconfig": "route53-recovery-control-config",
+    "route53recoveryreadiness": "route53-recovery-readiness",
+    "pinpointsmsvoice": "sms-voice",
+    "pinpointemail": "ses",
+    "sesv2": "ses",
+    "dynamodbstreams": "dynamodb",
+    "apigatewayv2": "apigateway",
+    "apigatewaymanagementapi": "execute-api"
+  }
+}

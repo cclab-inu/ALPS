@@ -1,0 +1,15 @@
+service: alps-hard-js
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-northeast-2
+  environment:
+    STAGE: prod
+    UPLOAD_BUCKET: alps-uploads-prod
+    ALERT_TOPIC: arn:aws:sns:ap-northeast-2:123456789012:alerts
+functions:
+  readOrders: {handler: src/handler.readOrders}
+  readDynamic: {handler: src/handler.readDynamic}
+  upload: {handler: src/handler.upload}
+  dispatch: {handler: src/handler.dispatch}
+  notify: {handler: src/handler.notify}

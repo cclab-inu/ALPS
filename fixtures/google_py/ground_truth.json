@@ -1,0 +1,48 @@
+{
+  "fixture": "google_py",
+  "account_id": "123456789012",
+  "region": "ap-northeast-2",
+  "note": "Hand-derived from the fixture source; the reference for section 5.3.1.",
+  "requirements": [
+    {
+      "permission": "storage.objects.create",
+      "resource": "projects/_/buckets/alps-raw-prod/objects/incoming/*.json",
+      "function": "ingest"
+    },
+    {
+      "permission": "storage.objects.get",
+      "resource": "projects/_/buckets/alps-reference-data/objects/lookup.csv",
+      "function": "ingest"
+    },
+    {
+      "permission": "pubsub.topics.publish",
+      "resource": "projects/alps-demo/topics/ingest-events",
+      "function": "ingest"
+    },
+    {
+      "permission": "datastore.entities.update",
+      "resource": "projects/alps-demo/databases/(default)/documents/orders/*",
+      "function": "ingest"
+    },
+    {
+      "permission": "datastore.entities.get",
+      "resource": "projects/alps-demo/databases/(default)/documents/audit/*",
+      "function": "ingest"
+    },
+    {
+      "permission": "bigquery.jobs.create",
+      "resource": "*",
+      "function": "report"
+    },
+    {
+      "permission": "secretmanager.versions.access",
+      "resource": "projects/alps-demo/secrets/payments-api-key/versions/latest",
+      "function": "report"
+    },
+    {
+      "permission": "storage.objects.list",
+      "resource": "projects/_/buckets/alps-raw-prod/objects/*",
+      "function": "report"
+    }
+  ]
+}

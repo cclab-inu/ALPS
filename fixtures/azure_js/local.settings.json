@@ -1,0 +1,15 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "STORAGE_CONNECTION": "DefaultEndpointsProtocol=https;AccountName=alpsprod;AccountKey=REDACTED",
+    "UPLOAD_CONTAINER": "uploads",
+    "WORK_QUEUE": "work-items",
+    "COSMOS_CONNECTION": "AccountEndpoint=https://alps.documents.azure.com:443/;AccountKey=REDACTED",
+    "COSMOS_DB": "orders-db",
+    "COSMOS_CONTAINER": "orders",
+    "VAULT_URL": "https://alps-prod.vault.azure.net",
+    "SERVICEBUS_CONNECTION": "Endpoint=sb://alps.servicebus.windows.net/;SharedAccessKeyName=RootManage",
+    "SB_QUEUE": "order-events"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "fixture": "aws_js",
+  "account_id": "123456789012",
+  "region": "ap-northeast-2",
+  "note": "Hand-derived from the fixture source; the reference for section 5.3.1.",
+  "requirements": [
+    {
+      "permission": "dynamodb:PutItem",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-Orders",
+      "function": "createOrder"
+    },
+    {
+      "permission": "sns:Publish",
+      "resource": "arn:aws:sns:ap-northeast-2:123456789012:order-events",
+      "function": "createOrder"
+    },
+    {
+      "permission": "dynamodb:Query",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-Orders",
+      "function": "listOrders"
+    },
+    {
+      "permission": "s3:PutObject",
+      "resource": "arn:aws:s3:::alps-archive-prod/archive/*.json",
+      "function": "archive"
+    },
+    {
+      "permission": "s3:GetObject",
+      "resource": "arn:aws:s3:::static-assets-prod/manifest.json",
+      "function": "archive"
+    },
+    {
+      "permission": "sqs:SendMessage",
+      "resource": "arn:aws:sqs:ap-northeast-2:123456789012:archive-queue",
+      "function": "archive"
+    },
+    {
+      "permission": "lambda:InvokeFunction",
+      "resource": "arn:aws:lambda:ap-northeast-2:123456789012:function:alps-aws-js-worker",
+      "function": "fanOut"
+    },
+    {
+      "permission": "secretsmanager:GetSecretValue",
+      "resource": "arn:aws:secretsmanager:ap-northeast-2:123456789012:secret:prod/payments/api-key",
+      "function": "fanOut"
+    },
+    {
+      "permission": "states:StartExecution",
+      "resource": "arn:aws:states:ap-northeast-2:123456789012:stateMachine:order-flow",
+      "function": "fanOut"
+    },
+    {
+      "permission": "dynamodb:Scan",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-Reports",
+      "function": "report"
+    },
+    {
+      "permission": "s3:GetObject",
+      "resource": "arn:aws:s3:::alps-reports-prod/daily.csv",
+      "function": "report"
+    }
+  ]
+}

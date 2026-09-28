@@ -1,0 +1,1 @@
+{ "name": "alps-fixture-undeclared-js", "private": true, "dependencies": { "aws-sdk": "^2.1692.0" } }

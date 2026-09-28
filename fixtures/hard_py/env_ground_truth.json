@@ -1,0 +1,22 @@
+{
+  "fixture": "hard_py",
+  "note": "Environment variables the function code reads as a resource identifier at a permission-bearing call site, with the value the deployment artifacts should resolve them to. The reference for section 5.3.2.",
+  "variables": {
+    "STAGE": {
+      "expected": "prod",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    },
+    "UPLOAD_BUCKET": {
+      "expected": "alps-uploads-prod",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    },
+    "ALERT_TOPIC": {
+      "expected": "arn:aws:sns:ap-northeast-2:123456789012:alerts",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    }
+  },
+  "negative_controls": []
+}

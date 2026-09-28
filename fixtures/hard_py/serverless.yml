@@ -1,0 +1,15 @@
+service: alps-hard-py
+provider:
+  name: aws
+  runtime: python3.11
+  region: ap-northeast-2
+  environment:
+    STAGE: prod
+    UPLOAD_BUCKET: alps-uploads-prod
+    ALERT_TOPIC: arn:aws:sns:ap-northeast-2:123456789012:alerts
+functions:
+  readOrders: {handler: src/handler.read_orders}
+  readDynamic: {handler: src/handler.read_dynamic}
+  upload: {handler: src/handler.upload}
+  dispatch: {handler: src/handler.dispatch}
+  notify: {handler: src/handler.notify}

@@ -1,0 +1,4 @@
+{ "name": "alps-fixture-azure-js", "private": true,
+  "dependencies": { "@azure/storage-blob": "^12.0.0", "@azure/storage-queue": "^12.0.0",
+                    "@azure/cosmos": "^4.0.0", "@azure/keyvault-secrets": "^4.0.0",
+                    "@azure/service-bus": "^7.0.0" } }

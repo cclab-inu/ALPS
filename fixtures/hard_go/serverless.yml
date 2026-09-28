@@ -1,0 +1,13 @@
+service: alps-hard-go
+provider:
+  name: aws
+  runtime: provided.al2
+  region: ap-northeast-2
+  environment:
+    STAGE: prod
+    UPLOAD_BUCKET: alps-uploads-prod
+    ALERT_TOPIC: arn:aws:sns:ap-northeast-2:123456789012:alerts
+functions:
+  readOrders: {handler: bootstrap}
+  upload: {handler: bootstrap}
+  notify: {handler: bootstrap}

@@ -1,0 +1,14 @@
+service: alps-aws-go
+provider:
+  name: aws
+  runtime: provided.al2
+  region: ap-northeast-2
+  environment:
+    ORDER_TABLE: prod-Orders
+    ARCHIVE_BUCKET: alps-archive-prod
+    ORDER_TOPIC_ARN: arn:aws:sns:ap-northeast-2:123456789012:order-events
+    ARCHIVE_QUEUE_URL: https://sqs.ap-northeast-2.amazonaws.com/123456789012/archive-queue
+functions:
+  createOrder: {handler: bootstrap}
+  listOrders: {handler: bootstrap}
+  archive: {handler: bootstrap}

@@ -1,0 +1,838 @@
+{
+ "aws": {
+  "client_aliases": {
+   "ApiGatewayManagementApi": "apigatewaymanagementapi",
+   "AppSync": "appsync",
+   "Athena": "athena",
+   "BedrockRuntime": "bedrockruntime",
+   "CloudWatch": "cloudwatch",
+   "CloudWatchClient": "cloudwatch",
+   "CloudWatchEvents": "cloudwatchevents",
+   "CloudWatchLogs": "cloudwatchlogs",
+   "CloudWatchLogsClient": "cloudwatchlogs",
+   "CognitoIdentity": "cognitoidentity",
+   "CognitoIdentityServiceProvider": "cognitoidentityserviceprovider",
+   "Comprehend": "comprehend",
+   "DocumentClient": "dynamodb",
+   "DynamoDB": "dynamodb",
+   "DynamoDBClient": "dynamodb",
+   "DynamoDBDocumentClient": "dynamodb",
+   "EC2": "ec2",
+   "ECR": "ecr",
+   "ECS": "ecs",
+   "EFS": "efs",
+   "ELB": "elb",
+   "ELBv2": "elbv2",
+   "ES": "es",
+   "EventBridge": "eventbridge",
+   "EventBridgeClient": "eventbridge",
+   "Firehose": "firehose",
+   "FirehoseClient": "firehose",
+   "Glue": "glue",
+   "IAM": "iam",
+   "Iot": "iot",
+   "IotData": "iotdata",
+   "KMS": "kms",
+   "KMSClient": "kms",
+   "Kinesis": "kinesis",
+   "KinesisClient": "kinesis",
+   "Lambda": "lambda",
+   "LambdaClient": "lambda",
+   "OpenSearch": "opensearch",
+   "Organizations": "organizations",
+   "Polly": "polly",
+   "RDS": "rds",
+   "RDSDataService": "rdsdataservice",
+   "Rekognition": "rekognition",
+   "S3": "s3",
+   "S3Client": "s3",
+   "SES": "ses",
+   "SESClient": "ses",
+   "SESv2": "sesv2",
+   "SFN": "stepfunctions",
+   "SFNClient": "stepfunctions",
+   "SNS": "sns",
+   "SNSClient": "sns",
+   "SQS": "sqs",
+   "SQSClient": "sqs",
+   "SSM": "ssm",
+   "SSMClient": "ssm",
+   "STS": "sts",
+   "STSClient": "sts",
+   "SageMakerRuntime": "sagemakerruntime",
+   "SecretsManager": "secretsmanager",
+   "SecretsManagerClient": "secretsmanager",
+   "StepFunctions": "stepfunctions",
+   "Textract": "textract",
+   "TimestreamQuery": "timestreamquery",
+   "TimestreamWrite": "timestreamwrite",
+   "Translate": "translate",
+   "XRay": "xray"
+  },
+  "iam_prefix": {
+   "": "",
+   "accessanalyzer": "accessanalyzer",
+   "account": "account",
+   "acm": "acm",
+   "acmpca": "acmpca",
+   "amp": "amp",
+   "amplify": "amplify",
+   "amplifybackend": "amplifybackend",
+   "amplifyuibuilder": "amplifyuibuilder",
+   "apigateway": "apigateway",
+   "apigatewaymanagementapi": "execute-api",
+   "apigatewayv2": "apigateway",
+   "appconfig": "appconfig",
+   "appconfigdata": "appconfig",
+   "appfabric": "appfabric",
+   "appflow": "appflow",
+   "appintegrations": "appintegrations",
+   "applicationautoscaling": "applicationautoscaling",
+   "applicationcostprofiler": "applicationcostprofiler",
+   "applicationinsights": "applicationinsights",
+   "applicationsignals": "applicationsignals",
+   "appmesh": "appmesh",
+   "apprunner": "apprunner",
+   "appstream": "appstream",
+   "appsync": "appsync",
+   "apptest": "apptest",
+   "arczonalshift": "arczonalshift",
+   "artifact": "artifact",
+   "athena": "athena",
+   "auditmanager": "auditmanager",
+   "augmentedairuntime": "sagemaker",
+   "autoscaling": "autoscaling",
+   "autoscalingplans": "autoscalingplans",
+   "b2bi": "b2bi",
+   "backup": "backup",
+   "backupgateway": "backupgateway",
+   "batch": "batch",
+   "bcmdataexports": "bcmdataexports",
+   "bedrock": "bedrock",
+   "bedrockagent": "bedrockagent",
+   "bedrockagentruntime": "bedrock",
+   "bedrockruntime": "bedrock",
+   "billingconductor": "billingconductor",
+   "braket": "braket",
+   "budgets": "budgets",
+   "chatbot": "chatbot",
+   "chime": "chime",
+   "chimesdkidentity": "chimesdkidentity",
+   "chimesdkmediapipelines": "chimesdkmediapipelines",
+   "chimesdkmeetings": "chimesdkmeetings",
+   "chimesdkmessaging": "chimesdkmessaging",
+   "chimesdkvoice": "chimesdkvoice",
+   "cleanrooms": "cleanrooms",
+   "cleanroomsml": "cleanroomsml",
+   "cloud9": "cloud9",
+   "cloudcontrol": "cloudcontrol",
+   "clouddirectory": "clouddirectory",
+   "cloudformation": "cloudformation",
+   "cloudfront": "cloudfront",
+   "cloudhsm": "cloudhsm",
+   "cloudhsmv2": "cloudhsmv2",
+   "cloudsearch": "cloudsearch",
+   "cloudsearchdomain": "cloudsearchdomain",
+   "cloudtrail": "cloudtrail",
+   "cloudtraildata": "cloudtrail",
+   "cloudwatch": "cloudwatch",
+   "cloudwatchevents": "events",
+   "cloudwatchlogs": "logs",
+   "codeartifact": "codeartifact",
+   "codebuild": "codebuild",
+   "codecatalyst": "codecatalyst",
+   "codecommit": "codecommit",
+   "codeconnections": "codeconnections",
+   "codedeploy": "codedeploy",
+   "codeguruprofiler": "codeguruprofiler",
+   "codegurureviewer": "codegurureviewer",
+   "codegurusecurity": "codegurusecurity",
+   "codepipeline": "codepipeline",
+   "codestarconnections": "codestarconnections",
+   "codestarnotifications": "codestarnotifications",
+   "cognitoidentity": "cognito-identity",
+   "cognitoidentityserviceprovider": "cognito-idp",
+   "cognitosync": "cognitosync",
+   "comprehend": "comprehend",
+   "comprehendmedical": "comprehendmedical",
+   "computeoptimizer": "computeoptimizer",
+   "configservice": "config",
+   "connect": "connect",
+   "connectcampaigns": "connectcampaigns",
+   "connectcases": "connectcases",
+   "connectcontactlens": "connectcontactlens",
+   "connectparticipant": "connectparticipant",
+   "controltower": "controltower",
+   "costexplorer": "costexplorer",
+   "costoptimizationhub": "costoptimizationhub",
+   "cur": "cur",
+   "customerprofiles": "customerprofiles",
+   "databrew": "databrew",
+   "dataexchange": "dataexchange",
+   "datapipeline": "datapipeline",
+   "datasync": "datasync",
+   "datazone": "datazone",
+   "dax": "dax",
+   "deadline": "deadline",
+   "detective": "detective",
+   "devicefarm": "devicefarm",
+   "devopsguru": "devopsguru",
+   "directconnect": "directconnect",
+   "directoryservice": "ds",
+   "discovery": "discovery",
+   "dlm": "dlm",
+   "dms": "dms",
+   "docdb": "docdb",
+   "docdbelastic": "docdbelastic",
+   "drs": "drs",
+   "dynamodb": "dynamodb",
+   "dynamodbstreams": "dynamodb",
+   "ebs": "ebs",
+   "ec2": "ec2",
+   "ec2instanceconnect": "ec2instanceconnect",
+   "ecr": "ecr",
+   "ecrpublic": "ecrpublic",
+   "efs": "elasticfilesystem",
+   "eks": "eks",
+   "eksauth": "eksauth",
+   "elasticache": "elasticache",
+   "elasticbeanstalk": "elasticbeanstalk",
+   "elasticinference": "elasticinference",
+   "elastictranscoder": "elastictranscoder",
+   "elb": "elasticloadbalancing",
+   "elbv2": "elasticloadbalancing",
+   "emr": "emr",
+   "emrcontainers": "emrcontainers",
+   "emrserverless": "emrserverless",
+   "entityresolution": "entityresolution",
+   "es": "es",
+   "eventbridge": "events",
+   "evidently": "evidently",
+   "featurestoreruntime": "sagemaker",
+   "finspace": "finspace",
+   "finspacedata": "finspace-api",
+   "firehose": "firehose",
+   "fis": "fis",
+   "fms": "fms",
+   "forecastqueryservice": "forecast",
+   "forecastservice": "forecast",
+   "frauddetector": "frauddetector",
+   "freetier": "freetier",
+   "fsx": "fsx",
+   "gamelift": "gamelift",
+   "glacier": "glacier",
+   "globalaccelerator": "globalaccelerator",
+   "glue": "glue",
+   "grafana": "grafana",
+   "greengrass": "greengrass",
+   "greengrassv2": "greengrassv2",
+   "groundstation": "groundstation",
+   "guardduty": "guardduty",
+   "health": "health",
+   "healthlake": "healthlake",
+   "identitystore": "identitystore",
+   "imagebuilder": "imagebuilder",
+   "importexport": "importexport",
+   "inspector": "inspector",
+   "inspector2": "inspector2",
+   "inspectorscan": "inspectorscan",
+   "internetmonitor": "internetmonitor",
+   "iot": "iot",
+   "iot1clickdevicesservice": "iot1click",
+   "iotanalytics": "iotanalytics",
+   "iotdata": "iot",
+   "iotdeviceadvisor": "iotdeviceadvisor",
+   "iotevents": "iotevents",
+   "ioteventsdata": "iotevents",
+   "iotfleethub": "iotfleethub",
+   "iotfleetwise": "iotfleetwise",
+   "iotjobsdataplane": "iotjobsdataplane",
+   "iotsecuretunneling": "iotsecuretunneling",
+   "iotsitewise": "iotsitewise",
+   "iotthingsgraph": "iotthingsgraph",
+   "iottwinmaker": "iottwinmaker",
+   "iotwireless": "iotwireless",
+   "ivs": "ivs",
+   "ivschat": "ivschat",
+   "ivsrealtime": "ivsrealtime",
+   "kafkaconnect": "kafkaconnect",
+   "kendra": "kendra",
+   "kendraranking": "kendraranking",
+   "keyspaces": "keyspaces",
+   "kinesis": "kinesis",
+   "kinesisanalytics": "kinesisanalytics",
+   "kinesisanalyticsv2": "kinesisanalytics",
+   "kinesisvideo": "kinesisvideo",
+   "kinesisvideoarchivedmedia": "kinesisvideo",
+   "kinesisvideomedia": "kinesisvideo",
+   "kinesisvideosignalingchannels": "kinesisvideo",
+   "kinesisvideowebrtcstorage": "kinesisvideowebrtcstorage",
+   "kms": "kms",
+   "lakeformation": "lakeformation",
+   "lambda": "lambda",
+   "launchwizard": "launchwizard",
+   "lexmodelbuildingservice": "lex",
+   "lexmodelsv2": "lexmodelsv2",
+   "lexruntime": "lex",
+   "lexruntimev2": "lexruntimev2",
+   "licensemanager": "licensemanager",
+   "licensemanagerlinuxsubscriptions": "licensemanagerlinuxsubscriptions",
+   "licensemanagerusersubscriptions": "licensemanagerusersubscriptions",
+   "lightsail": "lightsail",
+   "location": "location",
+   "lookoutequipment": "lookoutequipment",
+   "lookoutmetrics": "lookoutmetrics",
+   "lookoutvision": "lookoutvision",
+   "m2": "m2",
+   "machinelearning": "machinelearning",
+   "macie2": "macie2",
+   "mailmanager": "mailmanager",
+   "managedblockchain": "managedblockchain",
+   "managedblockchainquery": "managedblockchainquery",
+   "marketplaceagreement": "marketplaceagreement",
+   "marketplacecatalog": "marketplacecatalog",
+   "marketplacecommerceanalytics": "marketplacecommerceanalytics",
+   "marketplacedeployment": "marketplacedeployment",
+   "marketplaceentitlementservice": "aws-marketplace",
+   "marketplacemetering": "marketplacemetering",
+   "mediaconnect": "mediaconnect",
+   "mediaconvert": "mediaconvert",
+   "medialive": "medialive",
+   "mediapackage": "mediapackage",
+   "mediapackagev2": "mediapackagev2",
+   "mediapackagevod": "mediapackagevod",
+   "mediastore": "mediastore",
+   "mediatailor": "mediatailor",
+   "medicalimaging": "medicalimaging",
+   "memorydb": "memorydb",
+   "mgn": "mgn",
+   "migrationhub": "migrationhub",
+   "migrationhubconfig": "migrationhubconfig",
+   "migrationhubrefactorspaces": "migrationhubrefactorspaces",
+   "migrationhubstrategy": "migrationhubstrategy",
+   "mobileanalytics": "mobileanalytics",
+   "mq": "mq",
+   "msk": "msk",
+   "mturk": "mturk",
+   "mwaa": "mwaa",
+   "neptune": "neptune",
+   "neptunedata": "neptune-db",
+   "networkfirewall": "networkfirewall",
+   "networkmanager": "networkmanager",
+   "networkmonitor": "networkmonitor",
+   "nimble": "nimble",
+   "oam": "oam",
+   "omics": "omics",
+   "opensearch": "es",
+   "opensearchserverless": "opensearchserverless",
+   "opsworks": "opsworks",
+   "opsworkscm": "opsworkscm",
+   "organizations": "organizations",
+   "osis": "osis",
+   "outposts": "outposts",
+   "panorama": "panorama",
+   "paymentcryptography": "paymentcryptography",
+   "paymentcryptographydata": "payment-cryptography",
+   "pcaconnectorad": "pcaconnectorad",
+   "pcaconnectorscep": "pcaconnectorscep",
+   "pcs": "pcs",
+   "personalize": "personalize",
+   "personalizeevents": "personalizeevents",
+   "personalizeruntime": "personalize",
+   "pi": "pi",
+   "pinpoint": "pinpoint",
+   "pinpointemail": "ses",
+   "pinpointsmsvoice": "sms-voice",
+   "pinpointsmsvoicev2": "pinpointsmsvoicev2",
+   "pipes": "pipes",
+   "polly": "polly",
+   "pricing": "pricing",
+   "privatenetworks": "privatenetworks",
+   "proton": "proton",
+   "qapps": "qapps",
+   "qbusiness": "qbusiness",
+   "qconnect": "qconnect",
+   "qldb": "qldb",
+   "qldbsession": "qldbsession",
+   "quicksight": "quicksight",
+   "ram": "ram",
+   "rbin": "rbin",
+   "rds": "rds",
+   "rdsdataservice": "rds-data",
+   "redshift": "redshift",
+   "redshiftdata": "redshift-data",
+   "redshiftserverless": "redshiftserverless",
+   "rekognition": "rekognition",
+   "repostspace": "repostspace",
+   "resiliencehub": "resiliencehub",
+   "resourceexplorer2": "resourceexplorer2",
+   "resourcegroups": "resourcegroups",
+   "resourcegroupstaggingapi": "tag",
+   "robomaker": "robomaker",
+   "rolesanywhere": "rolesanywhere",
+   "route53": "route53",
+   "route53domains": "route53domains",
+   "route53profiles": "route53profiles",
+   "route53recoverycluster": "route53-recovery-cluster",
+   "route53recoverycontrolconfig": "route53-recovery-control-config",
+   "route53recoveryreadiness": "route53-recovery-readiness",
+   "route53resolver": "route53resolver",
+   "rum": "rum",
+   "s3": "s3",
+   "s3control": "s3",
+   "s3outposts": "s3outposts",
+   "sagemaker": "sagemaker",
+   "sagemakeredge": "sagemakeredge",
+   "sagemakergeospatial": "sagemakergeospatial",
+   "sagemakermetrics": "sagemakermetrics",
+   "sagemakerruntime": "sagemaker",
+   "savingsplans": "savingsplans",
+   "scheduler": "scheduler",
+   "schemas": "schemas",
+   "secretsmanager": "secretsmanager",
+   "securityhub": "securityhub",
+   "securitylake": "securitylake",
+   "serverlessapplicationrepository": "serverlessapplicationrepository",
+   "servicecatalog": "servicecatalog",
+   "servicecatalogappregistry": "servicecatalogappregistry",
+   "servicediscovery": "servicediscovery",
+   "servicequotas": "servicequotas",
+   "ses": "ses",
+   "sesv2": "ses",
+   "shield": "shield",
+   "signer": "signer",
+   "simpledb": "simpledb",
+   "simspaceweaver": "simspaceweaver",
+   "sms": "sms",
+   "snowball": "snowball",
+   "snowdevicemanagement": "snowdevicemanagement",
+   "sns": "sns",
+   "sqs": "sqs",
+   "ssm": "ssm",
+   "ssmcontacts": "ssmcontacts",
+   "ssmincidents": "ssmincidents",
+   "ssmquicksetup": "ssmquicksetup",
+   "ssmsap": "ssmsap",
+   "sso": "sso",
+   "ssoadmin": "ssoadmin",
+   "ssooidc": "ssooidc",
+   "stepfunctions": "states",
+   "storagegateway": "storagegateway",
+   "sts": "sts",
+   "supplychain": "supplychain",
+   "support": "support",
+   "supportapp": "supportapp",
+   "swf": "swf",
+   "synthetics": "synthetics",
+   "taxsettings": "taxsettings",
+   "textract": "textract",
+   "timestreaminfluxdb": "timestreaminfluxdb",
+   "timestreamquery": "timestream",
+   "timestreamwrite": "timestream",
+   "tnb": "tnb",
+   "transcribeservice": "transcribe",
+   "transfer": "transfer",
+   "translate": "translate",
+   "trustedadvisor": "trustedadvisor",
+   "verifiedpermissions": "verifiedpermissions",
+   "voiceid": "voiceid",
+   "vpclattice": "vpclattice",
+   "waf": "waf",
+   "wafregional": "waf-regional",
+   "wafv2": "wafv2",
+   "wellarchitected": "wellarchitected",
+   "wisdom": "wisdom",
+   "workdocs": "workdocs",
+   "worklink": "worklink",
+   "workmail": "workmail",
+   "workspaces": "workspaces",
+   "workspacesthinclient": "workspacesthinclient",
+   "workspacesweb": "workspacesweb",
+   "xray": "xray"
+  },
+  "resources": {
+   "apigatewaymanagementapi": {
+    "arn": "arn:aws:execute-api:{region}:{account}:*/*/POST/@connections/{ConnectionId}",
+    "kind": "connection",
+    "params": [
+     "ConnectionId"
+    ]
+   },
+   "appsync": {
+    "arn": "arn:aws:appsync:{region}:{account}:apis/{apiId}",
+    "kind": "graphqlapi",
+    "params": [
+     "apiId"
+    ]
+   },
+   "athena": {
+    "arn": "arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}",
+    "kind": "workgroup",
+    "params": [
+     "WorkGroup",
+     "QueryExecutionId"
+    ]
+   },
+   "bedrockruntime": {
+    "arn": "arn:aws:bedrock:{region}::foundation-model/{modelId}",
+    "kind": "model",
+    "params": [
+     "modelId"
+    ]
+   },
+   "cloudwatch": {
+    "arn": "arn:aws:cloudwatch:{region}:{account}:alarm:{AlarmName}",
+    "kind": "alarm",
+    "params": [
+     "AlarmName",
+     "Namespace"
+    ]
+   },
+   "cloudwatchevents": {
+    "arn": "arn:aws:events:{region}:{account}:rule/{Name}",
+    "kind": "rule",
+    "params": [
+     "Name",
+     "EventBusName"
+    ]
+   },
+   "cloudwatchlogs": {
+    "arn": "arn:aws:logs:{region}:{account}:log-group:{logGroupName}",
+    "kind": "loggroup",
+    "params": [
+     "logGroupName",
+     "logStreamName"
+    ]
+   },
+   "cognitoidentity": {
+    "arn": "arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}",
+    "kind": "identitypool",
+    "params": [
+     "IdentityPoolId"
+    ]
+   },
+   "cognitoidentityserviceprovider": {
+    "arn": "arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}",
+    "kind": "userpool",
+    "params": [
+     "UserPoolId"
+    ]
+   },
+   "comprehend": {
+    "arn": "*",
+    "kind": "*",
+    "params": []
+   },
+   "dynamodb": {
+    "arn": "arn:aws:dynamodb:{region}:{account}:table/{TableName}",
+    "kind": "table",
+    "params": [
+     "TableName"
+    ]
+   },
+   "dynamodbstreams": {
+    "arn": "{StreamArn}",
+    "kind": "stream",
+    "params": [
+     "StreamArn"
+    ]
+   },
+   "ec2": {
+    "arn": "arn:aws:ec2:{region}:{account}:instance/{InstanceId}",
+    "kind": "instance",
+    "params": [
+     "InstanceId",
+     "InstanceIds"
+    ]
+   },
+   "ecr": {
+    "arn": "arn:aws:ecr:{region}:{account}:repository/{repositoryName}",
+    "kind": "repository",
+    "params": [
+     "repositoryName"
+    ]
+   },
+   "efs": {
+    "arn": "arn:aws:elasticfilesystem:{region}:{account}:file-system/{FileSystemId}",
+    "kind": "filesystem",
+    "params": [
+     "FileSystemId"
+    ]
+   },
+   "elb": {
+    "arn": "arn:aws:elasticloadbalancing:{region}:{account}:loadbalancer/{LoadBalancerName}",
+    "kind": "loadbalancer",
+    "params": [
+     "LoadBalancerName"
+    ]
+   },
+   "elbv2": {
+    "arn": "{LoadBalancerArn}",
+    "kind": "loadbalancer",
+    "params": [
+     "LoadBalancerArn",
+     "TargetGroupArn"
+    ]
+   },
+   "es": {
+    "arn": "arn:aws:es:{region}:{account}:domain/{DomainName}",
+    "kind": "domain",
+    "params": [
+     "DomainName"
+    ]
+   },
+   "eventbridge": {
+    "arn": "arn:aws:events:{region}:{account}:event-bus/{EventBusName}",
+    "kind": "eventbus",
+    "params": [
+     "EventBusName",
+     "Name"
+    ]
+   },
+   "firehose": {
+    "arn": "arn:aws:firehose:{region}:{account}:deliverystream/{DeliveryStreamName}",
+    "kind": "deliverystream",
+    "params": [
+     "DeliveryStreamName"
+    ]
+   },
+   "glue": {
+    "arn": "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}",
+    "kind": "table",
+    "params": [
+     "DatabaseName",
+     "TableName"
+    ]
+   },
+   "iot": {
+    "arn": "arn:aws:iot:{region}:{account}:topic/{topic}",
+    "kind": "topic",
+    "params": [
+     "topic",
+     "thingName"
+    ]
+   },
+   "iotdata": {
+    "arn": "arn:aws:iot:{region}:{account}:topic/{topic}",
+    "kind": "topic",
+    "params": [
+     "topic",
+     "thingName"
+    ]
+   },
+   "kinesis": {
+    "arn": "arn:aws:kinesis:{region}:{account}:stream/{StreamName}",
+    "kind": "stream",
+    "params": [
+     "StreamName",
+     "StreamARN"
+    ]
+   },
+   "kms": {
+    "arn": "arn:aws:kms:{region}:{account}:key/{KeyId}",
+    "kind": "key",
+    "params": [
+     "KeyId"
+    ]
+   },
+   "lambda": {
+    "arn": "arn:aws:lambda:{region}:{account}:function:{FunctionName}",
+    "kind": "function",
+    "params": [
+     "FunctionName"
+    ]
+   },
+   "opensearch": {
+    "arn": "arn:aws:es:{region}:{account}:domain/{DomainName}",
+    "kind": "domain",
+    "params": [
+     "DomainName"
+    ]
+   },
+   "organizations": {
+    "arn": "*",
+    "kind": "account",
+    "params": [
+     "AccountId"
+    ]
+   },
+   "polly": {
+    "arn": "arn:aws:polly:{region}:{account}:lexicon/{Name}",
+    "kind": "lexicon",
+    "params": [
+     "Name"
+    ]
+   },
+   "rds": {
+    "arn": "arn:aws:rds:{region}:{account}:db:{DBInstanceIdentifier}",
+    "kind": "db",
+    "params": [
+     "DBInstanceIdentifier",
+     "DBClusterIdentifier"
+    ]
+   },
+   "rdsdataservice": {
+    "arn": "{resourceArn}",
+    "kind": "cluster",
+    "params": [
+     "resourceArn",
+     "secretArn"
+    ]
+   },
+   "rekognition": {
+    "arn": "arn:aws:rekognition:{region}:{account}:collection/{CollectionId}",
+    "kind": "collection",
+    "params": [
+     "CollectionId"
+    ]
+   },
+   "s3": {
+    "arn": "arn:aws:s3:::{Bucket}/{Key}",
+    "kind": "object",
+    "params": [
+     "Bucket",
+     "Key"
+    ]
+   },
+   "s3control": {
+    "arn": "arn:aws:s3:::{Bucket}",
+    "kind": "accesspoint",
+    "params": [
+     "Name",
+     "Bucket"
+    ]
+   },
+   "sagemakerruntime": {
+    "arn": "arn:aws:sagemaker:{region}:{account}:endpoint/{EndpointName}",
+    "kind": "endpoint",
+    "params": [
+     "EndpointName"
+    ]
+   },
+   "secretsmanager": {
+    "arn": "arn:aws:secretsmanager:{region}:{account}:secret:{SecretId}",
+    "kind": "secret",
+    "params": [
+     "SecretId",
+     "Name"
+    ]
+   },
+   "ses": {
+    "arn": "arn:aws:ses:{region}:{account}:identity/{Source}",
+    "kind": "identity",
+    "params": [
+     "Source",
+     "ConfigurationSetName"
+    ]
+   },
+   "sesv2": {
+    "arn": "arn:aws:ses:{region}:{account}:identity/{EmailIdentity}",
+    "kind": "identity",
+    "params": [
+     "FromEmailAddress",
+     "EmailIdentity"
+    ]
+   },
+   "sns": {
+    "arn": "arn:aws:sns:{region}:{account}:{Name}",
+    "kind": "topic",
+    "params": [
+     "TopicArn",
+     "TargetArn",
+     "Name"
+    ]
+   },
+   "sqs": {
+    "arn": "arn:aws:sqs:{region}:{account}:{QueueName}",
+    "kind": "queue",
+    "params": [
+     "QueueUrl",
+     "QueueName"
+    ]
+   },
+   "ssm": {
+    "arn": "arn:aws:ssm:{region}:{account}:parameter/{Name}",
+    "kind": "parameter",
+    "params": [
+     "Name",
+     "Names"
+    ]
+   },
+   "stepfunctions": {
+    "arn": "{stateMachineArn}",
+    "kind": "statemachine",
+    "params": [
+     "stateMachineArn",
+     "executionArn"
+    ]
+   },
+   "sts": {
+    "arn": "{RoleArn}",
+    "kind": "role",
+    "params": [
+     "RoleArn"
+    ]
+   },
+   "textract": {
+    "arn": "*",
+    "kind": "*",
+    "params": []
+   },
+   "timestreamquery": {
+    "arn": "arn:aws:timestream:{region}:{account}:database/{DatabaseName}",
+    "kind": "database",
+    "params": [
+     "DatabaseName"
+    ]
+   },
+   "timestreamwrite": {
+    "arn": "arn:aws:timestream:{region}:{account}:database/{DatabaseName}/table/{TableName}",
+    "kind": "table",
+    "params": [
+     "DatabaseName",
+     "TableName"
+    ]
+   },
+   "translate": {
+    "arn": "*",
+    "kind": "*",
+    "params": []
+   },
+   "xray": {
+    "arn": "*",
+    "kind": "*",
+    "params": []
+   }
+  }
+ },
+ "azure": {
+  "resource_template": {
+   "appconfig": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.AppConfiguration/configurationStores/{store}",
+   "cosmos": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.DocumentDB/databaseAccounts/{cosmos_account}/sqlDatabases/{database}/containers/{container}",
+   "eventhubs": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.EventHub/namespaces/{namespace}/eventhubs/{eventhub}",
+   "keyvault-keys": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.KeyVault/vaults/{vault}/keys/{key}",
+   "keyvault-secrets": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.KeyVault/vaults/{vault}/secrets/{secret}",
+   "search": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Search/searchServices/{service}/indexes/{index}",
+   "servicebus": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.ServiceBus/namespaces/{namespace}/queues/{queue}",
+   "storage-blob": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Storage/storageAccounts/{account}/blobServices/default/containers/{container}/blobs/{blob}",
+   "storage-queue": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Storage/storageAccounts/{account}/queueServices/default/queues/{queue}",
+   "storage-table": "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Storage/storageAccounts/{account}/tableServices/default/tables/{table}"
+  }
+ },
+ "gcp": {
+  "resource_template": {
+   "bigquery": "projects/{project}/datasets/{dataset}/tables/{table}",
+   "cloudtasks": "projects/{project}/locations/{location}/queues/{queue}",
+   "cloudtranslate": "projects/{project}",
+   "datastore": "projects/{project}",
+   "firestore": "projects/{project}/databases/(default)/documents/{collection}/{document}",
+   "logging": "projects/{project}/logs/{log}",
+   "pubsub": "projects/{project}/topics/{topic}",
+   "secretmanager": "projects/{project}/secrets/{secret}/versions/{version}",
+   "spanner": "projects/{project}/instances/{instance}/databases/{database}",
+   "storage": "projects/_/buckets/{bucket}/objects/{object}",
+   "vision": "projects/{project}"
+  }
+ },
+ "version": 1
+}

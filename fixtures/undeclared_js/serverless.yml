@@ -1,0 +1,11 @@
+service: alps-undeclared-js
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-northeast-2
+  environment:
+    DECLARED_TABLE: prod-Declared
+functions:
+  read: {handler: src/handler.read}
+  readUndeclared: {handler: src/handler.readUndeclared}
+  archive: {handler: src/handler.archive}

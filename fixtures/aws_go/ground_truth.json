@@ -1,0 +1,38 @@
+{
+  "fixture": "aws_go",
+  "account_id": "123456789012",
+  "region": "ap-northeast-2",
+  "note": "Hand-derived from the fixture source; the reference for section 5.3.1.",
+  "requirements": [
+    {
+      "permission": "dynamodb:PutItem",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-Orders",
+      "function": "CreateOrder"
+    },
+    {
+      "permission": "sns:Publish",
+      "resource": "arn:aws:sns:ap-northeast-2:123456789012:order-events",
+      "function": "CreateOrder"
+    },
+    {
+      "permission": "dynamodb:Scan",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-Orders",
+      "function": "ListOrders"
+    },
+    {
+      "permission": "s3:PutObject",
+      "resource": "arn:aws:s3:::alps-archive-prod/archive/latest.json",
+      "function": "Archive"
+    },
+    {
+      "permission": "s3:GetObject",
+      "resource": "arn:aws:s3:::static-assets-prod/manifest.json",
+      "function": "Archive"
+    },
+    {
+      "permission": "sqs:SendMessage",
+      "resource": "arn:aws:sqs:ap-northeast-2:123456789012:archive-queue",
+      "function": "Archive"
+    }
+  ]
+}

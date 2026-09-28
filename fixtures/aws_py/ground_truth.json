@@ -1,0 +1,48 @@
+{
+  "fixture": "aws_py",
+  "account_id": "123456789012",
+  "region": "ap-northeast-2",
+  "note": "Hand-derived from the fixture source; the reference for section 5.3.1.",
+  "requirements": [
+    {
+      "permission": "dynamodb:PutItem",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-Orders",
+      "function": "create_order"
+    },
+    {
+      "permission": "sns:Publish",
+      "resource": "arn:aws:sns:ap-northeast-2:123456789012:order-events",
+      "function": "create_order"
+    },
+    {
+      "permission": "dynamodb:Scan",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-Orders",
+      "function": "list_orders"
+    },
+    {
+      "permission": "s3:PutObject",
+      "resource": "arn:aws:s3:::alps-archive-prod/archive/*.json",
+      "function": "archive"
+    },
+    {
+      "permission": "s3:GetObject",
+      "resource": "arn:aws:s3:::static-assets-prod/manifest.json",
+      "function": "archive"
+    },
+    {
+      "permission": "sqs:SendMessage",
+      "resource": "arn:aws:sqs:ap-northeast-2:123456789012:archive-queue",
+      "function": "archive"
+    },
+    {
+      "permission": "secretsmanager:GetSecretValue",
+      "resource": "arn:aws:secretsmanager:ap-northeast-2:123456789012:secret:prod/payments/api-key",
+      "function": "fan_out"
+    },
+    {
+      "permission": "states:StartExecution",
+      "resource": "arn:aws:states:ap-northeast-2:123456789012:stateMachine:order-flow",
+      "function": "fan_out"
+    }
+  ]
+}

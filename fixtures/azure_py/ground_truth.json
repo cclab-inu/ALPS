@@ -1,0 +1,38 @@
+{
+  "fixture": "azure_py",
+  "account_id": "123456789012",
+  "region": "ap-northeast-2",
+  "note": "Hand-derived from the fixture source; the reference for section 5.3.1.",
+  "requirements": [
+    {
+      "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.Storage/storageAccounts/alpsprod/blobServices/default/containers/uploads/blobs/incoming/*.json",
+      "function": "main"
+    },
+    {
+      "permission": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.Storage/storageAccounts/alpsprod/blobServices/default/containers/reference-data/blobs/lookup.csv",
+      "function": "main"
+    },
+    {
+      "permission": "Microsoft.Storage/storageAccounts/queueServices/queues/messages/add/action",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.Storage/storageAccounts/alpsprod/queueServices/default/queues/work-items",
+      "function": "main"
+    },
+    {
+      "permission": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/create",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.DocumentDB/databaseAccounts/alps/sqlDatabases/orders-db/containers/orders",
+      "function": "main"
+    },
+    {
+      "permission": "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.KeyVault/vaults/alps-prod/secrets/payments-api-key",
+      "function": "main"
+    },
+    {
+      "permission": "Microsoft.ServiceBus/namespaces/queues/messages/send/action",
+      "resource": "/subscriptions/*/resourceGroups/*/providers/Microsoft.ServiceBus/namespaces/alps/queues/order-events",
+      "function": "main"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fixture": "hard_js",
+  "account_id": "123456789012",
+  "region": "ap-northeast-2",
+  "note": "Deliberately difficult patterns; `difficulty` records why each case is hard so section 5.3.1 can separate genuine misses from undecidable ones.",
+  "requirements": [
+    {
+      "permission": "dynamodb:Scan",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-orders",
+      "case": "H1 cross-module client, env-composed name",
+      "difficulty": "static"
+    },
+    {
+      "permission": "dynamodb:GetItem",
+      "resource": "*",
+      "case": "H2 name supplied by the event payload",
+      "difficulty": "runtime-dependent"
+    },
+    {
+      "permission": "s3:PutObject",
+      "resource": "arn:aws:s3:::alps-uploads-prod/u/1.json",
+      "case": "H3 client and bucket arrive as parameters",
+      "difficulty": "interprocedural"
+    },
+    {
+      "permission": "sns:Publish",
+      "resource": "arn:aws:sns:ap-northeast-2:123456789012:alerts",
+      "case": "H5 plain call",
+      "difficulty": "static"
+    },
+    {
+      "permission": "dynamodb:Query",
+      "resource": "arn:aws:dynamodb:ap-northeast-2:123456789012:table/prod-orders",
+      "case": "H4 dynamic method dispatch",
+      "difficulty": "reflective"
+    }
+  ]
+}

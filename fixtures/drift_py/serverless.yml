@@ -1,0 +1,10 @@
+service: alps-drift-demo
+provider:
+  name: aws
+  runtime: python3.11
+  region: ap-northeast-2
+  environment:
+    ORDERS_TABLE: prod-Orders
+functions:
+  createOrder: {handler: src/handler.create_order}
+  getOrder: {handler: src/handler.get_order}

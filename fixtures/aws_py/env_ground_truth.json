@@ -1,0 +1,32 @@
+{
+  "fixture": "aws_py",
+  "note": "Environment variables the function code reads as a resource identifier at a permission-bearing call site, with the value the deployment artifacts should resolve them to. The reference for section 5.3.2.",
+  "variables": {
+    "ORDER_TABLE": {
+      "expected": "prod-Orders",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    },
+    "ARCHIVE_BUCKET": {
+      "expected": "alps-archive-prod",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    },
+    "ORDER_TOPIC_ARN": {
+      "expected": "arn:aws:sns:ap-northeast-2:123456789012:order-events",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    },
+    "ARCHIVE_QUEUE_URL": {
+      "expected": "https://sqs.ap-northeast-2.amazonaws.com/123456789012/archive-queue",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    },
+    "ORDER_STATE_MACHINE": {
+      "expected": "arn:aws:states:ap-northeast-2:123456789012:stateMachine:order-flow",
+      "syntax": "literal",
+      "declared_in": "serverless.yml:provider"
+    }
+  },
+  "negative_controls": []
+}

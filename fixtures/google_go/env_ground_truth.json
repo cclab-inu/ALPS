@@ -1,0 +1,22 @@
+{
+  "fixture": "google_go",
+  "note": "Environment variables the function code reads as a resource identifier at a permission-bearing call site, with the value the deployment artifacts should resolve them to. The reference for section 5.3.2.",
+  "variables": {
+    "RAW_BUCKET": {
+      "expected": "alps-raw-prod",
+      "syntax": "literal",
+      "declared_in": "function.yaml:serviceConfig"
+    },
+    "INGEST_TOPIC": {
+      "expected": "ingest-events",
+      "syntax": "literal",
+      "declared_in": "function.yaml:serviceConfig"
+    },
+    "ORDER_COLLECTION": {
+      "expected": "orders",
+      "syntax": "literal",
+      "declared_in": "function.yaml:serviceConfig"
+    }
+  },
+  "negative_controls": []
+}
